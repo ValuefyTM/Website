@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  // Listings and requests are managed in the CRM now; the old admin panel sends there.
+  async redirects() {
+    return [
+      { source: "/admin/solicitari/:path*", destination: "https://crm.valuefy.ro/comenzi", permanent: false },
+      { source: "/admin/:path*", destination: "https://crm.valuefy.ro/anunturi", permanent: false },
+      { source: "/admin", destination: "https://crm.valuefy.ro/anunturi", permanent: false },
+    ];
+  },
   // Keep preview hosts (e.g. website.<account>.workers.dev) out of search results —
   // only the real domain should be indexed.
   async headers() {

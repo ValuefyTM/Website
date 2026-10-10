@@ -74,7 +74,7 @@ export async function POST(req: Request) {
     subject: `[${what}] ${listing.title}`,
     html: `<div style="font-family:Verdana,sans-serif;color:#17173A"><h2 style="margin:0 0 12px">${esc(what)}</h2>
 <table cellpadding="6" style="border-collapse:collapse;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#626771">${esc(k)}</td><td style="font-weight:bold">${esc(v)}</td></tr>`).join("")}</table>
-<p style="font-size:14px"><a href="${origin}/imobiliare/${listing.slug}">Vezi anunțul</a> · <a href="${origin}/admin">Deschide adminul</a></p>
+<p style="font-size:14px"><a href="${origin}/imobiliare/${listing.slug}">Vezi anunțul</a> · <a href="https://crm.valuefy.ro/anunturi#cereri">Deschide în CRM</a></p>
 ${kind === "report" ? '<p style="font-size:13px;color:#9A5F00">Raportul nu se trimite automat — trimite-l tu solicitantului după verificare.</p>' : ""}</div>`,
   });
   if (officeSent && row) await db.prepare("UPDATE listing_inquiries SET email_sent = 1 WHERE id = ?").bind(row.id).run();

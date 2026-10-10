@@ -8,7 +8,7 @@ import { Footer } from "@/components/Closing";
 import { getDb } from "@/lib/db";
 import { getBySlug, listPublished } from "@/lib/listings-db";
 import { commissionNote, floorText, formatEur, inLang, pricePerSqm, reportDate, specLine } from "@/lib/listing-format";
-import { isAdmin } from "@/lib/admin-auth";
+import { canPreview } from "@/lib/preview";
 import { setLang } from "@/i18n/server";
 import { localize, numberLocale, type Lang } from "@/i18n/lang";
 import { label } from "@/i18n/labels";
@@ -22,7 +22,7 @@ import s from "./listing.module.css";
 const T = {
   ro: {
     metaFee: (fee: string) => `${fee} la cumpărare`, metaReport: "raport de evaluare ANEVAR disponibil",
-    draft: "Previzualizare admin — acest anunț nu este publicat și nu e vizibil pentru vizitatori.",
+    draft: "Previzualizare — acest anunț nu este publicat și nu e vizibil pentru vizitatori.",
     home: "Acasă", listings: "Proprietăți de vânzare",
     reportTag: "✓ Raport de evaluare", sale: "Vânzare",
     commission: "Nu plătești comision de intermediere când cumperi această proprietate.",
@@ -44,7 +44,7 @@ const T = {
   },
   en: {
     metaFee: (fee: string) => `${fee} for the buyer`, metaReport: "ANEVAR valuation report available",
-    draft: "Admin preview — this listing is not published and is not visible to visitors.",
+    draft: "Preview — this listing is not published and is not visible to visitors.",
     home: "Home", listings: "Properties for sale",
     reportTag: "✓ Valuation report", sale: "For sale",
     commission: "You pay no agency commission when you buy this property.",
@@ -66,11 +66,11 @@ const T = {
   },
 };
 
-/** Published listing, or an unpublished one when an admin previews it. */
+/** Published listing, or an unpublished one opened with a preview link from the CRM. */
 async function load(slug: string) {
   const db = await getDb();
   if (!db) return { db: null, listing: null };
-  return { db, listing: await getBySlug(db, slug, await isAdmin()) };
+  return { db, listing: await getBySlug(db, slug, await canPreview(db)) };
 }
 
 /** Origin the visitor used (workers.dev today, the own domain later), so shared links and previews point to this site. */
