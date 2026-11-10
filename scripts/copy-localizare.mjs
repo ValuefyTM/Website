@@ -10,3 +10,6 @@ if (!existsSync(out)) {
 }
 cpSync("localizare-data", `${out}/_localizare`, { recursive: true });
 console.log("copy-localizare: localizare-data → .open-next/assets/_localizare");
+// the cost catalogues (/costuri), served the same way after their own password
+cpSync("costuri-data", `${out}/_costuri`, { recursive: true });
+console.log("copy-localizare: costuri-data → .open-next/assets/_costuri");
