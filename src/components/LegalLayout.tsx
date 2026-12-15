@@ -4,18 +4,18 @@ import { site, phoneHref } from "@/config/site";
 import { AssistantProvider } from "./Assistant";
 import { Header } from "./Header";
 import { Footer } from "./Closing";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, ogLocale, type Lang } from "@/i18n/lang";
 import s from "./Legal.module.css";
 
 // Shared layout for the legal pages: /politica-de-confidentialitate, /politica-cookies, /termeni-si-conditii
-// (and their /en counterparts). The page view calls setLang(lang) before rendering this.
+// (and their /en and /it counterparts). The page view calls setLang(lang) before rendering this.
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
 const LEGAL_PAGES = [
-  ["/politica-de-confidentialitate", { ro: "Politica de confidențialitate", en: "Privacy policy" }],
-  ["/politica-cookies", { ro: "Politica cookies", en: "Cookie policy" }],
-  ["/termeni-si-conditii", { ro: "Termeni și condiții", en: "Terms and conditions" }],
+  ["/politica-de-confidentialitate", { ro: "Politica de confidențialitate", en: "Privacy policy", it: "Informativa sulla privacy" }],
+  ["/politica-cookies", { ro: "Politica cookies", en: "Cookie policy", it: "Cookie policy" }],
+  ["/termeni-si-conditii", { ro: "Termeni și condiții", en: "Terms and conditions", it: "Termini e condizioni" }],
 ] as const;
 
 const T = {
@@ -33,6 +33,20 @@ const T = {
     note: "This document will be reviewed periodically.",
     related: "Other documents",
   },
+  it: {
+    home: "Home",
+    updated: "Ultimo aggiornamento: 1 ottobre 2026",
+    toc: "Indice",
+    note: "Questo documento sarà rivisto periodicamente.",
+    related: "Altri documenti",
+  },
+};
+
+/** Labels of the company identification block. */
+const C = {
+  ro: { cui: "CUI", vat: "cod de TVA", reg: "Nr. Registrul Comerțului", office: "Sediu social", phone: "Telefon", anevar: "Nr. autorizație ANEVAR" },
+  en: { cui: "Tax identification number (CUI)", vat: "VAT number", reg: "Trade Register no.", office: "Registered office", phone: "Phone", anevar: "ANEVAR authorisation no." },
+  it: { cui: "Codice fiscale (CUI)", vat: "partita IVA", reg: "N. Registro delle Imprese", office: "Sede legale", phone: "Telefono", anevar: "N. autorizzazione ANEVAR" },
 };
 
 export function legalMetadata(lang: Lang, roPath: string, title: string, description: string): Metadata {
@@ -40,14 +54,14 @@ export function legalMetadata(lang: Lang, roPath: string, title: string, descrip
   return {
     title,
     description,
-    alternates: { canonical: url, languages: { ro: roPath, en: localize("en", roPath) } },
+    alternates: { canonical: url, languages: alternatesOf(roPath) },
     robots: { index: true, follow: true },
     openGraph: {
       title,
       description,
       url,
       siteName: site.name,
-      locale: lang === "en" ? "en_GB" : "ro_RO",
+      locale: ogLocale(lang),
       type: "website",
       images: ["/opengraph-image.png"],
     },
@@ -56,23 +70,23 @@ export function legalMetadata(lang: Lang, roPath: string, title: string, descrip
 
 /** Company identification block, used at the top of each legal page. */
 export function CompanyDetails({ lang }: { lang: Lang }) {
-  const en = lang === "en";
+  const c = C[lang];
   return (
     <div className={s.card}>
       <p>
         <strong>{site.legalName}</strong>
         <br />
-        {en ? "Tax identification number (CUI)" : "CUI"}: {site.cui} ({en ? "VAT number" : "cod de TVA"}: {site.vatNo})
+        {c.cui}: {site.cui} ({c.vat}: {site.vatNo})
         <br />
-        {en ? "Trade Register no." : "Nr. Registrul Comerțului"}: {site.regCom}
+        {c.reg}: {site.regCom}
         <br />
-        {en ? "Registered office" : "Sediu social"}: {site.address}
+        {c.office}: {site.address}
         <br />
-        Email: <a href={`mailto:${site.email}`}>{site.email}</a> · {en ? "Phone" : "Telefon"}: <a href={phoneHref(site.phone)}>{site.phone}</a>
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a> · {c.phone}: <a href={phoneHref(site.phone)}>{site.phone}</a>
         {site.anevarNo ? (
           <>
             <br />
-            {en ? "ANEVAR authorisation no." : "Nr. autorizație ANEVAR"}: {site.anevarNo}
+            {c.anevar}: {site.anevarNo}
           </>
         ) : null}
       </p>

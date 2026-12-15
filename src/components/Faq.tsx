@@ -22,6 +22,13 @@ const T = {
     helpText: "Ask the assistant or give us a call — we'll answer right away.",
     ask: "Ask the assistant →",
   },
+  it: {
+    eyebrow: "Domande frequenti",
+    title: "Che cosa vogliono sapere i clienti prima della valutazione.",
+    helpTitle: "Non trovi la risposta?",
+    helpText: "Chiedi all'assistente o chiamaci — ti rispondiamo subito.",
+    ask: "Chiedi all'assistente →",
+  },
 };
 
 export function Faq() {

@@ -7,11 +7,11 @@ import { getDb } from "@/lib/db";
 import { getBySlug } from "@/lib/listings-db";
 import { formatEur, inLang, reportDate } from "@/lib/listing-format";
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { localize, type Lang, alternatesOf } from "@/i18n/lang";
 import { ReportRequestForm } from "./ReportRequestForm";
 import s from "./raport.module.css";
 
-// Shared by /imobiliare/[slug]/raport and /en/properties/[slug]/report — see page.tsx in both route trees.
+// Shared by /imobiliare/[slug]/raport, /en/properties/[slug]/report and /it/immobili/[slug]/rapporto — see page.tsx in the route trees.
 
 const T = {
   ro: {
@@ -39,6 +39,18 @@ const T = {
       ["We check your request", "We confirm the details, usually on the same working day."],
       ["You receive the report by email", "Together with your consultant's contact details."],
     ],
+  },  it: {
+    metaTitle: (title: string) => `Richiedi il rapporto di valutazione — ${title} | VALUEFY`,
+    home: "Home", listings: "Immobili in vendita", crumb: "Rapporto di valutazione",
+    eyebrow: "Rapporto di valutazione",
+    title: "Richiedi il rapporto di valutazione dell'immobile.",
+    lead: "Compila pochi dati e ti inviamo il rapporto via email. Li usiamo per sapere chi consulta il rapporto e per poterti contattare per dettagli o per una visita.",
+    badge: (date: string) => `✓ Rapporto ANEVAR · ${date}`,
+    steps: [
+      ["Compili il modulo", "Richiede meno di un minuto."],
+      ["Verifichiamo la richiesta", "Confermiamo i dati, di norma nello stesso giorno lavorativo."],
+      ["Ricevi il rapporto via email", "Insieme ai contatti del consulente."],
+    ],
   },
 };
 
@@ -55,7 +67,7 @@ export async function reportMetadata(slug: string, lang: Lang): Promise<Metadata
   return {
     title: T[lang].metaTitle(l.title),
     robots: { index: false, follow: false },
-    alternates: { canonical: localize(lang, roPath), languages: { ro: roPath, en: localize("en", roPath) } },
+    alternates: { canonical: localize(lang, roPath), languages: alternatesOf(roPath) },
   };
 }
 

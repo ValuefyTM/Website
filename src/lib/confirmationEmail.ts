@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 import type { LeadRecord } from "./lead";
-import { numberLocale, type Lang } from "@/i18n/lang";
+import { asLang, numberLocale, type Lang } from "@/i18n/lang";
 import { label } from "@/i18n/labels";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -52,13 +52,35 @@ const T = {
     firm: "ANEVAR-authorised firm",
     why: (sale: boolean) => `You are receiving this email because you sent a ${sale ? "sale" : "valuation"} request on our website.`,
   },
+  it: {
+    requestNo: "Numero della richiesta",
+    saleWhat: "Immobile da vendere",
+    valuationWhat: "Cosa valutiamo",
+    city: "Località",
+    askingPrice: "Prezzo desiderato",
+    purpose: "Scopo della valutazione",
+    deadline: "Tempi desiderati",
+    subject: (id: string) => `Abbiamo ricevuto la tua richiesta ${id} — VALUEFY`,
+    introSale: `Un consulente VALUEFY sta esaminando le informazioni e ti contatterà al più presto per <strong ${STRONG}>la valutazione dell'immobile e il piano di vendita</strong>.`,
+    introValuation: `Uno specialista VALUEFY sta verificando le informazioni e ti risponderà al più presto con <strong ${STRONG}>il preventivo di valutazione</strong>: il costo, i tempi e l'elenco dei documenti necessari.`,
+    nextSale: ["Ti contattiamo per i dettagli e fissiamo una visita all'immobile.", "Valutiamo l'immobile e stabiliamo insieme il prezzo di vendita.", "Prepariamo l'annuncio, le fotografie e i documenti, poi ci occupiamo delle visite e della trattativa."],
+    nextValuation: ["Ricevi il preventivo, con costo, tempi e documenti necessari.", "Dopo l'accettazione, fissiamo il sopralluogo insieme a te.", "Ricevi il rapporto di valutazione, firmato da un valutatore autorizzato ANEVAR."],
+    eyebrow: "Richiesta ricevuta",
+    thanks: (name: string) => `Grazie${name ? ", " + name : ""}! Abbiamo ricevuto la tua richiesta.`,
+    thanksText: (name: string, id: string) => `Grazie${name ? ", " + name : ""}! Abbiamo ricevuto la tua richiesta ${id}.`,
+    nextTitle: "Cosa succede ora",
+    question: (phoneLink: string, id: string) => `Hai una domanda nel frattempo? Rispondi a questa email o chiamaci al ${phoneLink}. Ti preghiamo di conservare il numero della richiesta, <strong ${STRONG}>${id}</strong>.`,
+    questionText: (phone: string) => `Hai una domanda? Rispondi a questa email o chiamaci al ${phone}.`,
+    firm: "Società autorizzata ANEVAR",
+    why: (sale: boolean) => `Ricevi questa email perché hai inviato una richiesta ${sale ? "di vendita" : "di valutazione"} sul nostro sito.`,
+  },
 };
 
 /** Email sent to the visitor right after they submit a request. */
-export function confirmationEmail(r: LeadRecord, baseUrl: string = site.url, lang: Lang = r.lang === "en" ? "en" : "ro") {
+export function confirmationEmail(r: LeadRecord, baseUrl: string = site.url, lang: Lang = asLang(r.lang)) {
   const t = T[lang];
   const loc = numberLocale(lang);
-  const siteHome = lang === "en" ? `${site.url}/en` : site.url;
+  const siteHome = lang === "ro" ? site.url : `${site.url}/${lang}`;
   const firstName = (r.name || "").trim().split(/\s+/)[0] || "";
   const what = [label(r.property_type, lang), r.property_description].filter(Boolean).join(" — ");
   const where = [r.city, r.address].filter(Boolean).join(", ");

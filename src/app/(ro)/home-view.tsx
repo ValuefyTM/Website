@@ -16,19 +16,20 @@ import { listPublished } from "@/lib/listings-db";
 import type { Listing } from "@/lib/listing-format";
 
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, type Lang } from "@/i18n/lang";
 
-// Shared by / and /en — see page.tsx in both route trees.
+// Shared by /, /en and /it — see page.tsx in each route tree.
 
 export function homeMetadata(lang: Lang): Metadata {
   return {
-    alternates: { canonical: localize(lang, "/"), languages: { ro: "/", en: "/en" } },
+    alternates: { canonical: localize(lang, "/"), languages: alternatesOf("/") },
   };
 }
 
 const LD = {
   ro: { description: "Evaluări imobiliare și de bunuri mobile. Firmă autorizată ANEVAR.", country: "România" },
   en: { description: "Property and movable asset valuations. ANEVAR-authorised firm.", country: "Romania" },
+  it: { description: "Valutazioni di immobili e di beni mobili. Società autorizzata ANEVAR.", country: "Romania" },
 };
 
 const jsonLd = (lang: Lang) => ({
@@ -37,7 +38,7 @@ const jsonLd = (lang: Lang) => ({
     {
       "@type": "ProfessionalService",
       name: site.name,
-      url: `${site.url}${lang === "en" ? "/en" : ""}`,
+      url: `${site.url}${lang === "ro" ? "" : localize(lang, "/")}`,
       logo: `${site.url}/valuefy-logo.png`,
       telephone: site.phone,
       email: site.email,

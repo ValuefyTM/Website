@@ -51,6 +51,28 @@ const T = {
       "Insurance, capital contribution or another specific purpose.",
     ],
   },
+  it: {
+    typesTitle: "Che cosa vuoi far valutare?",
+    typesLead: "Seleziona il tipo di immobile o di bene e ti guidiamo noi nei passi successivi.",
+    typeAria: (k: string) => `Valutazione ${k}`,
+    mobileTitle: "Valutiamo anche beni mobili",
+    mobileText: "Macchinari, attrezzature, veicoli e immobilizzazioni — per finanziamenti, rendicontazione finanziaria, vendita o altri scopi.",
+    mobileMore: "Che cosa valutiamo",
+    mobileCta: "Richiedi una valutazione →",
+    purposeEyebrow: "Scopo della valutazione",
+    purposeTitle: "Per che cosa ti serve la valutazione?",
+    purposeLead: "Scegli lo scopo e noi prepariamo il rapporto secondo i requisiti della banca, del tribunale o delle autorità.",
+    purposeDesc: [
+      "Rapporto a garanzia di un mutuo ipotecario o di un finanziamento per investimenti.",
+      "Scopri il valore di mercato prima di trattare.",
+      "Valutazione degli edifici per il calcolo dell'imposta locale.",
+      "Beni valutati per il bilancio e la contabilità.",
+      "Il valore dei beni per l'eredità o la divisione.",
+      "Rapporti per il tribunale, le esecuzioni e i procedimenti.",
+      "Beni offerti in garanzia per il pagamento a rate dei debiti verso l'ANAF.",
+      "Assicurazione, conferimento in società o altro scopo specifico.",
+    ],
+  },
 };
 
 // Property types + movable assets (movable assets use a photo hosted on the site).

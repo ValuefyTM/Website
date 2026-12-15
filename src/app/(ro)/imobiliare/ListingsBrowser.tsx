@@ -32,6 +32,16 @@ const T = {
     usable: (n: number) => `${n} m² usable`, roomsN: (n: number) => `${n} ${n === 1 ? "room" : "rooms"}`, land: (n: string) => `${n} m² land`, year: (y: number) => `built ${y}`,
     empty: "No properties match your filters.",
   },
+  it: {
+    filters: "Filtra gli immobili", type: "Tipo di immobile", all: "Tutti", city: "Località", maxPrice: "Prezzo massimo", any: "Qualsiasi",
+    upTo: (p: string) => `fino a ${p}`, rooms: "Locali", anyRooms: "Qualsiasi", roomsPlus: (n: number) => `${n}+ locali`,
+    withReport: "Solo con rapporto di valutazione", withReportHint: "Immobili con rapporto redatto da un valutatore autorizzato ANEVAR",
+    count: (n: number) => (n === 1 ? "immobile" : "immobili"), reset: "Cancella i filtri", sort: "Ordina",
+    sorts: { recent: "Più recenti", asc: "Prezzo crescente", desc: "Prezzo decrescente" } as Record<Sort, string>,
+    noPhoto: "Senza fotografie", photos: (n: number) => `${n} foto`, report: "Rapporto di valutazione",
+    usable: (n: number) => `${n} m² utili`, roomsN: (n: number) => `${n} ${n === 1 ? "locale" : "locali"}`, land: (n: string) => `${n} m² di terreno`, year: (y: number) => `anno ${y}`,
+    empty: "Nessun immobile corrisponde ai filtri.",
+  },
 };
 
 /** `listings` should already be in the visitor's language (inLang); filters compare the stored Romanian type values. */

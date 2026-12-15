@@ -23,6 +23,15 @@ const T = {
     done: "Completed", active: "In progress…", todo: "Pending",
     signed: "Report signed by the valuer", preparing: "Report in preparation", available: "Available in the client portal.",
   },
+  it: {
+    stages: [
+      ["Documenti ricevuti", "Estratto catastale, atto di proprietà, planimetria"],
+      ["Sopralluogo", "Il valutatore visita l'immobile"],
+      ["Analisi e valutazione", "Il mercato della zona e i metodi di valutazione"],
+    ],
+    done: "Completato", active: "In corso…", todo: "In attesa",
+    signed: "Rapporto firmato dal valutatore", preparing: "Rapporto in preparazione", available: "Disponibile nell'area clienti.",
+  },
 };
 
 export function HeroStages() {

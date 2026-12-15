@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
 import { useLang } from "@/i18n/client";
-import { localize, switchPath, type Lang } from "@/i18n/lang";
+import { LANGS, localize, switchPath } from "@/i18n/lang";
 import { useAssistant } from "./Assistant";
 import s from "./Header.module.css";
 
@@ -20,16 +20,21 @@ const T = {
     about: "About us", faq: "FAQ", contact: "Contact", portal: "Client portal", estate: "Real Estate Portal",
     cta: "Request a valuation", openMenu: "Open menu", closeMenu: "Close menu", mobileMenu: "Mobile menu", language: "Language",
   },
+  it: {
+    home: "VALUEFY — home", nav: "Navigazione principale", services: "Servizi", how: "Come funziona", faqShort: "Domande",
+    about: "Chi siamo", faq: "Domande frequenti", contact: "Contatti", portal: "Area clienti", estate: "Portale immobiliare",
+    cta: "Richiedi una valutazione", openMenu: "Apri il menu", closeMenu: "Chiudi il menu", mobileMenu: "Menu mobile", language: "Lingua",
+  },
 };
 
-/** RO / EN switch — links to the same page in the other language. */
+/** RO / EN / IT switch — links to the same page in the other languages. */
 export function LangSwitch({ className }: { className?: string }) {
   const lang = useLang();
   const path = usePathname() || "/";
   const t = T[lang];
   return (
     <div className={`${s.lang} ${className ?? ""}`} role="group" aria-label={t.language}>
-      {(["ro", "en"] as Lang[]).map((l) => (
+      {LANGS.map((l) => (
         <a key={l} href={switchPath(path, l)} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
           {l.toUpperCase()}
         </a>

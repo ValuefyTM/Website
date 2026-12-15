@@ -3,7 +3,7 @@ import { CompanyDetails, LegalLayout, LegalTable, legalMetadata, type LegalSecti
 import { setLang } from "@/i18n/server";
 import { localize, type Lang } from "@/i18n/lang";
 
-// Shared by /politica-de-confidentialitate and /en/privacy-policy — see page.tsx in both route trees.
+// Shared by /politica-de-confidentialitate, /en/privacy-policy and /it/informativa-privacy — see page.tsx in both route trees.
 
 const PATH = "/politica-de-confidentialitate";
 
@@ -20,7 +20,20 @@ const META = {
     description:
       "How VALUEFY uses the personal data received through its website: valuation requests, the online assistant, the Real Estate Portal, service providers, retention periods and your rights under the GDPR.",
   },
+  it: {
+    title: "Informativa sulla privacy | VALUEFY",
+    h1: "Informativa sulla privacy",
+    description:
+      "Come VALUEFY utilizza i dati personali ricevuti tramite il sito: richieste di valutazione, assistente online, Portale immobiliare, fornitori, tempi di conservazione e i tuoi diritti ai sensi del GDPR.",
+  },
 };
+
+const LEAD = {
+  ro: "Această politică explică, pe scurt și clar, ce date personale primim prin valuefy.ro, de ce le folosim, cui le transmitem și ce drepturi ai.",
+  en: "This policy explains, in plain terms, what personal data we receive through valuefy.ro, why we use it, who we share it with and what rights you have.",
+  it: "Questa informativa spiega, in modo breve e chiaro, quali dati personali riceviamo tramite valuefy.ro, perché li utilizziamo, a chi li comunichiamo e quali diritti hai.",
+};
+const SECTIONS = { ro: sectionsRo, en: sectionsEn, it: sectionsIt };
 
 const ANSPDCP = "https://www.dataprotection.ro";
 
@@ -370,6 +383,179 @@ function sectionsEn(lang: Lang): LegalSection[] {
   ];
 }
 
+function sectionsIt(lang: Lang): LegalSection[] {
+  const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
+  return [
+    {
+      id: "cine-suntem",
+      title: "Chi siamo",
+      body: (
+        <>
+          <p>
+            Il titolare del trattamento dei tuoi dati personali è {site.legalName}, società di valutazione autorizzata ANEVAR. Abbiamo uffici a Timișoara e Cluj-Napoca e lavoriamo con una rete di valutatori collaboratori autorizzati ANEVAR in tutta la Romania.
+          </p>
+          <CompanyDetails lang={lang} />
+          <p>Per qualsiasi domanda sui tuoi dati puoi scriverci a {mail}.</p>
+        </>
+      ),
+    },
+    {
+      id: "ce-date",
+      title: "Quali dati raccogliamo",
+      body: (
+        <>
+          <p>Raccogliamo solo i dati che ci fornisci tu, tramite il sito o direttamente, e alcuni dati tecnici necessari al funzionamento del sito.</p>
+          <h3>Richieste di valutazione o di vendita (l&apos;assistente del sito)</h3>
+          <ul>
+            <li>sull&apos;immobile: tipologia, descrizione, località, indirizzo, superfici, numero di vani e, per la vendita, il prezzo richiesto;</li>
+            <li>sull&apos;incarico: finalità della valutazione, tempi desiderati, documenti di cui disponi;</li>
+            <li>su di te: tipo di cliente (persona fisica o società), nome, telefono ed email;</li>
+            <li>i documenti che scegli di caricare (ad esempio estratto del libro fondiario, atti di proprietà, planimetrie), con un limite complessivo di 4 MB;</li>
+            <li>i messaggi che scrivi nell&apos;assistente.</li>
+          </ul>
+          <h3>Portale immobiliare</h3>
+          <ul>
+            <li>le richieste di visita: nome, telefono, facoltativamente email, messaggio e l&apos;immobile che ti interessa;</li>
+            <li>le richieste del rapporto di valutazione di un immobile: nome, email, telefono, motivo della richiesta, messaggio e accettazione delle condizioni di riservatezza del rapporto.</li>
+          </ul>
+          <h3>Quando ci contatti direttamente</h3>
+          <p>Se ci scrivi via email o ci telefoni, utilizziamo i dati del messaggio o della conversazione per risponderti.</p>
+          <h3>Dati tecnici</h3>
+          <p>
+            Come per ogni sito, i server che lo ospitano ricevono automaticamente dati tecnici quali l&apos;indirizzo IP, il tipo di browser e le pagine visitate. Li utilizziamo solo per il funzionamento e la sicurezza del sito. Alcune fotografie illustrative vengono caricate dai server di Unsplash, che ricevono così gli stessi dati tecnici. I dettagli sui cookie sono nella <a href={localize(lang, "/politica-cookies")}>Cookie policy</a>.
+          </p>
+          <h3>Area clienti</h3>
+          <p>Il portale cliente non è ancora attivo, quindi non creiamo né gestiamo account utente. Quando lo lanceremo, aggiorneremo questa informativa.</p>
+          <p>Ti preghiamo di non inviarci dati non necessari alla richiesta, in particolare dati sensibili (ad esempio sulla salute) o copie di documenti d&apos;identità, se non te li chiediamo espressamente.</p>
+        </>
+      ),
+    },
+    {
+      id: "scopuri",
+      title: "Perché utilizziamo i dati e su quale base giuridica",
+      body: (
+        <LegalTable
+          head={["Finalità", "Base giuridica (GDPR)"]}
+          rows={[
+            ["Rispondere alla tua richiesta e inviarti il preventivo (costo, tempi, documenti necessari)", "Misure precontrattuali adottate su tua richiesta — art. 6, par. 1, lett. b)"],
+            ["Eseguire la valutazione e consegnarti il rapporto, dopo la firma del contratto", "Esecuzione del contratto — art. 6, par. 1, lett. b)"],
+            ["Organizzare le visite e trasmetterti i rapporti richiesti nel Portale immobiliare", "Misure adottate su tua richiesta — art. 6, par. 1, lett. b) — e il consenso che presti nel modulo — art. 6, par. 1, lett. a)"],
+            ["Tenuta della contabilità e adempimenti fiscali, archiviazione dei fascicoli di valutazione secondo gli standard professionali ANEVAR", "Obblighi di legge — art. 6, par. 1, lett. c)"],
+            ["Sicurezza del sito, prevenzione di abusi e spam, difesa in caso di controversie", "Il nostro legittimo interesse — art. 6, par. 1, lett. f)"],
+          ]}
+        />
+      ),
+    },
+    {
+      id: "asistent",
+      title: "L'assistente del sito e l'intelligenza artificiale",
+      body: (
+        <>
+          <p>
+            I messaggi che scrivi nell&apos;assistente del sito sono elaborati da un modello di intelligenza artificiale (Claude, fornito da Anthropic tramite API) per capire quale immobile hai e di che cosa hai bisogno, compilare i campi della richiesta e risponderti. I dati della richiesta possono essere utilizzati anche per un breve riepilogo interno.
+          </p>
+          <p>
+            Anthropic agisce come nostro responsabile del trattamento: tratta i dati solo per fornirci questo servizio. L&apos;assistente non prende decisioni al posto nostro: il preventivo e la valutazione sono fatti da persone del team VALUEFY. Se preferisci non utilizzare l&apos;assistente, puoi scriverci direttamente a {mail}.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "destinatari",
+      title: "A chi comunichiamo i dati",
+      body: (
+        <>
+          <p>Non vendiamo e non cediamo in uso i tuoi dati. Li comunichiamo solo nella misura necessaria:</p>
+          <ul>
+            <li><strong>Cloudflare</strong> — hosting del sito, banca dati e rete di distribuzione (rete globale);</li>
+            <li><strong>Resend</strong> (USA) — invio delle email: la notifica all&apos;ufficio e la conferma a te;</li>
+            <li><strong>Anthropic</strong> (USA) — il modello di intelligenza artificiale dell&apos;assistente;</li>
+            <li><strong>i valutatori collaboratori autorizzati ANEVAR</strong>, quando l&apos;incarico si svolge nella loro zona, solo con i dati necessari all&apos;incarico;</li>
+            <li>il beneficiario del rapporto da te indicato (ad esempio la banca), secondo il contratto;</li>
+            <li>autorità pubbliche o giudiziarie, solo quando la legge ce lo impone.</li>
+          </ul>
+          <p>I fornitori di servizi (Cloudflare, Resend, Anthropic) agiscono come responsabili del trattamento e trattano i dati solo secondo le nostre istruzioni.</p>
+        </>
+      ),
+    },
+    {
+      id: "transferuri",
+      title: "Trasferimenti al di fuori dello Spazio economico europeo",
+      body: (
+        <p>
+          Alcuni fornitori (Anthropic, Resend, Cloudflare) possono trattare dati negli Stati Uniti o in altri paesi al di fuori del SEE. In questi casi il trasferimento avviene con le garanzie adeguate previste dal GDPR, come le Clausole contrattuali tipo approvate dalla Commissione europea o, a seconda dei casi, il quadro UE–USA per la protezione dei dati personali (Data Privacy Framework). Puoi chiederci maggiori informazioni su queste garanzie scrivendo a {mail}.
+        </p>
+      ),
+    },
+    {
+      id: "durata",
+      title: "Per quanto tempo conserviamo i dati",
+      body: (
+        <ul>
+          <li><strong>Le richieste che non diventano contratti</strong> (comprese le richieste di visita e di rapporto): fino a 2 anni dall&apos;ultima comunicazione, poi le cancelliamo.</li>
+          <li><strong>I contratti, i rapporti di valutazione e i fascicoli di lavoro</strong>: per il periodo previsto dagli standard professionali e dalla normativa applicabile.</li>
+          <li><strong>I documenti contabili</strong> (ad esempio le fatture): 10 anni, secondo la normativa contabile rumena.</li>
+          <li><strong>I dati tecnici</strong>: per periodi brevi, stabiliti dal fornitore di hosting a fini di sicurezza.</li>
+        </ul>
+      ),
+    },
+    {
+      id: "drepturi",
+      title: "I tuoi diritti",
+      body: (
+        <>
+          <p>Ai sensi del GDPR, hai il diritto di:</p>
+          <ul>
+            <li>sapere quali dati abbiamo su di te e riceverne una copia (diritto di accesso);</li>
+            <li>chiedere la correzione dei dati inesatti (rettifica);</li>
+            <li>chiedere la cancellazione dei dati, quando non abbiamo più un motivo giuridico per conservarli;</li>
+            <li>chiedere la limitazione del trattamento;</li>
+            <li>ricevere i dati in un formato strutturato, per trasmetterli ad altri (portabilità);</li>
+            <li>opporti al trattamento basato sul nostro legittimo interesse;</li>
+            <li>revocare il consenso in qualsiasi momento, senza pregiudicare il trattamento effettuato prima della revoca.</li>
+          </ul>
+          <p>
+            Per esercitare i tuoi diritti, scrivici a {mail}. Ti rispondiamo entro un mese al massimo. Possiamo chiederti ulteriori informazioni per confermare che la richiesta provenga da te.
+          </p>
+          <p>
+            Hai inoltre il diritto di proporre reclamo all&apos;autorità rumena per la protezione dei dati personali, l&apos;Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), B-dul G-ral. Gheorghe Magheru 28-30, București, <a href={ANSPDCP} rel="noopener">www.dataprotection.ro</a>.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "ce-nu-facem",
+      title: "Che cosa non facciamo",
+      body: (
+        <ul>
+          <li>Non prendiamo decisioni basate unicamente su un trattamento automatizzato che producano effetti giuridici nei tuoi confronti.</li>
+          <li>Non vendiamo i tuoi dati.</li>
+          <li>Non ti inviamo email di marketing. Ricevi solo messaggi relativi alla tua richiesta.</li>
+          <li>Non utilizziamo cookie pubblicitari o di analisi sul sito.</li>
+        </ul>
+      ),
+    },
+    {
+      id: "securitate",
+      title: "Sicurezza",
+      body: (
+        <p>
+          Utilizziamo connessioni cifrate (HTTPS), un accesso limitato ai dati delle richieste e fornitori con misure di sicurezza riconosciute. Nessun sistema è però del tutto sicuro, quindi ti consigliamo di inviarci solo i documenti necessari all&apos;incarico.
+        </p>
+      ),
+    },
+    {
+      id: "modificari",
+      title: "Modifiche dell'informativa",
+      body: (
+        <p>
+          Possiamo aggiornare questa informativa quando cambiano i nostri servizi o la normativa. La versione corrente è sempre su questa pagina, con la data dell&apos;ultimo aggiornamento.
+        </p>
+      ),
+    },
+  ];
+}
+
 export function privacyMetadata(lang: Lang) {
   const m = META[lang];
   return legalMetadata(lang, PATH, m.title, m.description);
@@ -377,17 +563,14 @@ export function privacyMetadata(lang: Lang) {
 
 export function PrivacyView({ lang }: { lang: Lang }) {
   setLang(lang);
-  const lead =
-    lang === "en"
-      ? "This policy explains, in plain terms, what personal data we receive through valuefy.ro, why we use it, who we share it with and what rights you have."
-      : "Această politică explică, pe scurt și clar, ce date personale primim prin valuefy.ro, de ce le folosim, cui le transmitem și ce drepturi ai.";
+  const lead = LEAD[lang];
   return (
     <LegalLayout
       lang={lang}
       roPath={PATH}
       title={META[lang].h1}
       lead={lead}
-      sections={lang === "en" ? sectionsEn(lang) : sectionsRo(lang)}
+      sections={SECTIONS[lang](lang)}
     />
   );
 }

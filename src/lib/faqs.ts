@@ -21,4 +21,14 @@ export const FAQS: Record<Lang, [string, string][]> = {
     ["Can I request a valuation for a company?", "Yes. We carry out valuations for companies — real estate, movable assets (machinery, equipment, vehicles, fixed assets), assets for financial reporting, collateral and other purposes."],
     ["How do I request a quote?", "Choose the type of property or open the assistant. You can send your request in a few minutes, and a specialist will get back to you with a quote."],
   ],
+  it: [
+    ["Quanto costa una valutazione?", "Il costo dipende dal tipo di immobile, dallo scopo della valutazione, dalla posizione e dalla complessità. Inviaci alcune informazioni e ti comunichiamo il preventivo."],
+    ["In quanto tempo è pronto il rapporto?", "I tempi dipendono dal tipo di immobile, dalla complessità e dalla disponibilità dei documenti. Li indichiamo nel preventivo, prima dell'inizio del lavoro."],
+    ["Quali documenti servono?", "Di norma: l'estratto del libro fondiario, l'atto di proprietà e la documentazione catastale. L'elenco esatto dipende dall'immobile e dallo scopo — l'assistente ti guida e lo specialista lo conferma nel preventivo."],
+    ["È necessario il sopralluogo dell'immobile?", "Nella maggior parte dei casi, sì. Il sopralluogo fa parte del processo di valutazione e viene programmato insieme a te."],
+    ["Posso inviare i documenti online?", "Sì. Puoi caricarli direttamente dall'assistente oppure inviarli dopo aver ricevuto il preventivo."],
+    ["In quali località effettuate valutazioni?", "Ovunque in Romania. Abbiamo uffici a Timișoara e Cluj-Napoca e nel resto del Paese lavoriamo attraverso una rete di valutatori collaboratori autorizzati ANEVAR, con lo stesso processo e lo stesso standard di qualità."],
+    ["Posso richiedere una valutazione per un'azienda?", "Sì. Eseguiamo valutazioni per aziende — immobili, beni mobili (macchinari, attrezzature, veicoli, immobilizzazioni), beni per la rendicontazione finanziaria, garanzie e altri scopi."],
+    ["Come richiedo un preventivo?", "Scegli il tipo di immobile oppure apri l'assistente. In pochi minuti invii la richiesta e uno specialista ti ricontatta con il preventivo."],
+  ],
 };

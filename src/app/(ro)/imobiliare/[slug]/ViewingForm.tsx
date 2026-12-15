@@ -24,6 +24,15 @@ const T = {
     consentA: "I agree to be contacted about this property, in accordance with the ", consentLink: "Privacy Policy", consentB: ".",
     sending: "Sending…", sent: "Request sent ✓", submit: "Send request",
   },
+  it: {
+    message: (title: string) => `Buongiorno, vorrei prenotare una visita per «${title}».`,
+    noName: "Inserisci il tuo nome.", noPhone: "Il numero di telefono sembra incompleto.", noConsent: "Serve il tuo consenso per poterti contattare.",
+    failed: "Non siamo riusciti a inviare la richiesta.",
+    thanks: "Grazie! Abbiamo ricevuto la richiesta e ti contatteremo al più presto per fissare la visita.",
+    title: "Prenota una visita", name: "Nome e cognome", phone: "Telefono", msg: "Messaggio",
+    consentA: "Acconsento a essere contattato per questo immobile, secondo l'", consentLink: "Informativa sulla privacy", consentB: ".",
+    sending: "Invio in corso…", sent: "Richiesta inviata ✓", submit: "Invia la richiesta",
+  },
 };
 
 /** Viewing request form — sends to /api/inquiries (saved in the database and emailed to the office). */

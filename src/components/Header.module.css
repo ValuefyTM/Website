@@ -93,15 +93,29 @@
   .actions { gap: 8px; }
   .ctaArrow { display: none; }
 }
-@media (max-width: 1179px) {
+@media (max-width: 1279px) {
+  /* three languages: a little narrower beside the navigation */
   .lang a { min-width: 30px; padding: 0 6px; }
+}
+@media (max-width: 1179px) {
+  .lang a { min-width: 28px; padding: 0 5px; font-size: 12px; }
   .portal { padding: 0 12px 0 10px; font-size: 13.5px; }
   .cta { padding: 0 16px; }
 }
 @media (max-width: 1079px) {
   .nav, .actions { display: none; }
   .langMobile { display: flex; }
-  .lang a { height: 38px; min-width: 40px; }
+  .lang a { height: 38px; min-width: 38px; }
   .burger { display: flex; }
   .mobileMenu { display: flex; }
+}
+
+/* Narrow phones: logo, the three languages and the menu button on one row. */
+@media (max-width: 430px) {
+  .bar { gap: 8px; }
+  .lang { padding: 2px; gap: 1px; }
+  .lang a { height: 36px; min-width: 32px; padding: 0 4px; font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .lang a { min-width: 28px; padding: 0 2px; font-size: 11.5px; }
 }

@@ -1,6 +1,6 @@
 // Lead model shared by the assistant UI and the API routes.
 import { ICONS } from "./icons";
-import type { Lang } from "@/i18n/lang";
+import { asLang, type Lang } from "@/i18n/lang";
 import { label } from "@/i18n/labels";
 
 export const TYPES = [
@@ -80,19 +80,25 @@ export type Step = "type" | "describe" | "city" | "details" | "purpose" | "deadl
 export const GROUPS: Record<string, number> = { type: 1, describe: 1, city: 2, details: 3, purpose: 4, deadline: 4, date: 4, documents: 5, customer: 6, contact: 6, summary: 6, done: 6 };
 export const GROUP_NAMES = ["Proprietate", "Localizare", "Detalii", "Scop și termen", "Documente", "Contact"];
 const GROUP_NAMES_EN = ["Property", "Location", "Details", "Purpose & deadline", "Documents", "Contact"];
+const GROUP_NAMES_IT = ["Immobile", "Località", "Dettagli", "Scopo e tempi", "Documenti", "Contatto"];
 // Selling skips "Scop și termen".
 const SALE_GROUPS: Record<string, number> = { type: 1, describe: 1, city: 2, details: 3, documents: 4, customer: 5, contact: 5, summary: 5, done: 5 };
 const SALE_GROUP_NAMES = ["Proprietate", "Localizare", "Detalii", "Documente", "Contact"];
 const SALE_GROUP_NAMES_EN = ["Property", "Location", "Details", "Documents", "Contact"];
+const SALE_GROUP_NAMES_IT = ["Immobile", "Località", "Dettagli", "Documenti", "Contatto"];
 export const groupOf = (step: Step, l: Lead) => (isSale(l) ? SALE_GROUPS : GROUPS)[step];
 export const groupNames = (l: Lead, lang: Lang = "ro") =>
-  lang === "en" ? (isSale(l) ? SALE_GROUP_NAMES_EN : GROUP_NAMES_EN) : isSale(l) ? SALE_GROUP_NAMES : GROUP_NAMES;
+  lang === "en" ? (isSale(l) ? SALE_GROUP_NAMES_EN : GROUP_NAMES_EN)
+    : lang === "it" ? (isSale(l) ? SALE_GROUP_NAMES_IT : GROUP_NAMES_IT)
+    : isSale(l) ? SALE_GROUP_NAMES : GROUP_NAMES;
 
 export const DOC_HELP =
   "De regulă sunt necesare:\n• extras de carte funciară (recent)\n• actul de proprietate\n• documentația cadastrală / releveul\n• autorizația de construire, dacă e cazul\n\nLista exactă depinde de proprietate și de scop — specialistul ți-o confirmă în ofertă. Le poți trimite și ulterior.";
 const DOC_HELP_EN =
   "Usually you will need:\n• a recent land registry extract\n• the title deed\n• the cadastral documentation / floor plan survey\n• the building permit, if applicable\n\nThe exact list depends on the property and the purpose — the specialist will confirm it in the offer. You can also send them later.";
-export const docHelp = (lang: Lang = "ro") => (lang === "en" ? DOC_HELP_EN : DOC_HELP);
+const DOC_HELP_IT =
+  "Di solito servono:\n• l'estratto del libro fondiario (recente)\n• l'atto di proprietà\n• la documentazione catastale / la planimetria\n• il permesso di costruire, se del caso\n\nL'elenco esatto dipende dall'immobile e dallo scopo: lo specialista te lo conferma nel preventivo. Puoi inviarli anche in un secondo momento.";
+export const docHelp = (lang: Lang = "ro") => (lang === "en" ? DOC_HELP_EN : lang === "it" ? DOC_HELP_IT : DOC_HELP);
 
 export const SALE_GREETING = "Bună! 👋\n\nVrei să vinzi o proprietate? Te ajutăm cu evaluarea, prezentarea și găsirea cumpărătorului — cu documentele verificate și un preț argumentat.\n\nCe proprietate vrei să vinzi?";
 
@@ -100,8 +106,10 @@ export const GREETING = "Bună! 👋\n\nTe pot ajuta să afli ce presupune evalu
 
 const SALE_GREETING_EN = "Hello! 👋\n\nThinking of selling a property? We help with the valuation, the presentation and finding the buyer — with verified documents and a well-supported price.\n\nWhich property would you like to sell?";
 const GREETING_EN = "Hello! 👋\n\nI can help you find out what a valuation of your property or assets involves and request an offer.\n\nWhat would you like to have valued?";
+const SALE_GREETING_IT = "Ciao! 👋\n\nVuoi vendere un immobile? Ti aiutiamo con la valutazione, la presentazione e la ricerca dell'acquirente, con i documenti verificati e un prezzo motivato.\n\nQuale immobile vuoi vendere?";
+const GREETING_IT = "Ciao! 👋\n\nPosso aiutarti a capire cosa comporta la valutazione del tuo immobile o dei tuoi beni e a richiedere un preventivo.\n\nCosa desideri far valutare?";
 export const greeting = (sale = false, lang: Lang = "ro") =>
-  lang === "en" ? (sale ? SALE_GREETING_EN : GREETING_EN) : sale ? SALE_GREETING : GREETING;
+  lang === "en" ? (sale ? SALE_GREETING_EN : GREETING_EN) : lang === "it" ? (sale ? SALE_GREETING_IT : GREETING_IT) : sale ? SALE_GREETING : GREETING;
 
 export const typeObj = (k?: string) => ASSET_TYPES.find((t) => t.k === k) || ASSET_TYPES[5];
 
@@ -122,6 +130,7 @@ export function question(step: Step, l: Lead, lang: Lang = "ro"): string {
   const t = typeObj(l.property_type);
   const mobile = l.property_type === MOBILE;
   if (lang === "en") return questionEn(step, l);
+  if (lang === "it") return questionIt(step, l);
   if (isSale(l)) {
     const sq: Partial<Record<Step, string>> = {
       type: "Ce proprietate vrei să vinzi?",
@@ -192,6 +201,54 @@ function questionEn(step: Step, l: Lead): string {
   return q[step] || "";
 }
 
+/** "dell'appartamento", "della casa"…: the asset type after "di", for the Italian questions. */
+const OF_IT: Record<string, string> = {
+  Apartament: "dell'appartamento", "Casă": "della casa", Teren: "del terreno", "Spațiu comercial": "dello spazio commerciale",
+  "Hală / industrial": "del capannone / dell'immobile industriale", "Altă proprietate": "dell'immobile", [MOBILE]: "dei beni mobili",
+};
+/** "sull'appartamento", "sulla casa"…: the asset type after "su". */
+const ABOUT_IT: Record<string, string> = {
+  Apartament: "sull'appartamento", "Casă": "sulla casa", Teren: "sul terreno", "Spațiu comercial": "sullo spazio commerciale",
+  "Hală / industrial": "sul capannone / sull'immobile industriale", "Altă proprietate": "sull'immobile", [MOBILE]: "sui beni mobili",
+};
+
+function questionIt(step: Step, l: Lead): string {
+  const mobile = l.property_type === MOBILE;
+  const k = typeObj(l.property_type).k;
+  const about = ABOUT_IT[k] ?? "sull'immobile", of = OF_IT[k] ?? "dell'immobile";
+  if (isSale(l)) {
+    const sq: Partial<Record<Step, string>> = {
+      type: "Quale immobile vuoi vendere?",
+      describe: "Quale immobile vuoi vendere? Descrivilo brevemente, per esempio un edificio per uffici, una pensione o un terreno con fabbricati.",
+      city: "Perfetto. In quale località si trova l'immobile che vuoi vendere?",
+      details: `Alcuni dettagli ${about} ci aiutano a preparare la stima del prezzo e il piano di vendita.`,
+      documents: "Hai a disposizione i documenti dell'immobile (estratto del libro fondiario, atto di proprietà, catasto)?",
+      customer: "L'immobile è di proprietà di un privato o di un'azienda?",
+      contact: "Ci siamo quasi. Perché un consulente VALUEFY possa contattarti per la valutazione e il piano di vendita, ho bisogno dei tuoi dati di contatto. Li usiamo solo per questa richiesta.",
+      summary: "Grazie! Controlla per favore i dati qui sotto prima dell'invio.",
+    };
+    return sq[step] || "";
+  }
+  const q: Partial<Record<Step, string>> = {
+    type: "Cosa desideri far valutare?",
+    describe: mobile
+      ? "Quali beni mobili desideri far valutare? Descrivili brevemente, per esempio macchinari di produzione, attrezzature, autoveicoli o immobilizzazioni."
+      : "Quale immobile desideri far valutare? Descrivilo brevemente, per esempio un edificio per uffici, una pensione, una stazione di servizio o un terreno con fabbricati.",
+    city: mobile
+      ? `Perfetto. Ti aiuto a ottenere un preventivo per la valutazione ${of}. In quale località si trovano i beni?`
+      : `Perfetto. Ti aiuto a ottenere un preventivo per la valutazione ${of}. In quale località si trova l'immobile?`,
+    details: `Alcuni dettagli ${about} ci aiutano a preparare un preventivo corretto.`,
+    purpose: "Per cosa ti serve la valutazione?",
+    deadline: "Quando ti serve il rapporto?",
+    date: "Scegli la data entro cui ti serve il rapporto.",
+    documents: mobile ? "Hai a disposizione i documenti dei beni (fatture, schede tecniche, registro dei cespiti)?" : "Hai a disposizione i documenti dell'immobile?",
+    customer: "La richiesta è per un privato o per un'azienda?",
+    contact: "Ci siamo quasi. Perché uno specialista VALUEFY possa inviarti il preventivo con il costo, i tempi e l'elenco dei documenti, ho bisogno dei tuoi dati di contatto. Li usiamo solo per questa richiesta.",
+    summary: "Grazie! Controlla per favore i dati qui sotto prima dell'invio.",
+  };
+  return q[step] || "";
+}
+
 // Internal prioritisation — never shown to visitors.
 export function priority(l: Lead): "URGENT" | "PRIORITY" | "NORMAL" {
   if (/urgent/i.test(l.deadline || "")) return "URGENT";
@@ -252,7 +309,7 @@ export function buildRecord(l: Lead, opts: { id: string; summary: string; docume
     conversation_summary: opts.summary,
     lead_status: "NEW",
     priority: priority(l),
-    lang: l.lang === "en" ? "en" : "ro",
+    lang: asLang(l.lang),
   };
 }
 export type LeadRecord = ReturnType<typeof buildRecord>;

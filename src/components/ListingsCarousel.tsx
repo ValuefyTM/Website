@@ -34,6 +34,19 @@ const T = {
     bandText: (fee: string) => `Properties with verified documents, presented transparently, with ${fee} for the buyer.`,
     bandCta: "Visit the Real Estate Portal →",
   },
+  it: {
+    eyebrow: "Portale immobiliare",
+    title: "Immobili in vendita, presentati in modo trasparente.",
+    leadA: "Documenti verificati, informazioni complete e ",
+    leadB: " per chi acquista. Per gli immobili con rapporto di valutazione ANEVAR, puoi richiederlo direttamente dall'annuncio.",
+    prev: "Immobili precedenti", next: "Immobili successivi",
+    all: "Vedi tutti nel Portale immobiliare →", list: "Immobili in vendita",
+    noPhoto: "Foto in arrivo", report: "Rapporto di valutazione",
+    moreTitle: "Portale immobiliare", moreText: "Tutti gli immobili, con filtri per tipo, località e prezzo.", moreCta: "Apri il portale →",
+    bandTitle: "Compri o vendi un immobile?",
+    bandText: (fee: string) => `Immobili con documenti verificati, presentati in modo trasparente, con ${fee} per chi acquista.`,
+    bandCta: "Entra nel Portale immobiliare →",
+  },
 };
 
 /** Home page: published properties in a swipeable row, with a link to the real-estate portal. */

@@ -44,6 +44,25 @@ const T = {
     propName: "Apartment",
     propMeta: "Timișoara · 72 m² · 3 rooms",
   },
+  it: {
+    pill: "Timișoara, Romania occidentale e in tutto il Paese",
+    title1: "Valutazioni immobiliari.",
+    title2: "Semplici, rapide e professionali.",
+    lead: "Rapporti di valutazione per immobili residenziali, commerciali e industriali, ma anche per beni mobili, con un processo semplice e digitale.",
+    cta: "Richiedi una valutazione →",
+    badge: "Società autorizzata ANEVAR",
+    badgeSub: "Rapporti conformi agli Standard di Valutazione",
+    check1: "✓ Processo digitale, area clienti",
+    check2: "✓ Privati e aziende",
+    visual: "Illustrazione: immobile, dati, analisi, valore",
+    chipA: "Estratto catastale caricato", chipASub: "pochi secondi fa",
+    month: "OTT",
+    chipB: "Sopralluogo programmato", chipBSub: "Gio · 10:00",
+    photoAlt: "Condominio",
+    eyebrow: "Immobile",
+    propName: "Appartamento",
+    propMeta: "Timișoara · 72 m² · 3 locali",
+  },
 };
 
 export function Hero() {

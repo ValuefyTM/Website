@@ -7,17 +7,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import { getDb } from "@/lib/db";
 import { getBySlug, listPublished } from "@/lib/listings-db";
-import { commissionNote, floorText, formatEur, inLang, pricePerSqm, reportDate, specLine } from "@/lib/listing-format";
+import { commissionNote, contentLang, floorText, formatEur, inLang, pricePerSqm, reportDate, specLine } from "@/lib/listing-format";
 import { canPreview } from "@/lib/preview";
 import { setLang } from "@/i18n/server";
-import { localize, numberLocale, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, numberLocale, ogLocale, type Lang } from "@/i18n/lang";
 import { label } from "@/i18n/labels";
 import { ViewingForm } from "./ViewingForm";
 import { Gallery } from "./Gallery";
 import { ShareButton } from "./ShareButton";
 import s from "./listing.module.css";
 
-// Shared by /imobiliare/[slug] and /en/properties/[slug] — see page.tsx in both route trees.
+// Shared by /imobiliare/[slug], /en/properties/[slug] and /it/immobili/[slug] — see page.tsx in the route trees.
 
 const T = {
   ro: {
@@ -64,6 +64,28 @@ const T = {
     team: "The VALUEFY team", consultant: "Sales consultant", call: "Call:", reportSide: "Request the valuation report",
     similar: "Other properties",
   },
+  it: {
+    metaFee: (fee: string) => `${fee} per chi acquista`, metaReport: "rapporto di valutazione ANEVAR disponibile",
+    draft: "Anteprima — questo annuncio non è pubblicato e non è visibile ai visitatori.",
+    home: "Home", listings: "Immobili in vendita",
+    reportTag: "✓ Rapporto di valutazione", sale: "In vendita",
+    commission: "Non paghi alcuna commissione di intermediazione acquistando questo immobile.",
+    reportTitle: "L'immobile ha un rapporto di valutazione",
+    reportText: (date: string) => `Rapporto redatto da un valutatore autorizzato ANEVAR, secondo gli Standard di valutazione (${date}).`,
+    reportText2: "Puoi consultarlo prima di una visita o di un'offerta — utile anche per parlare con la banca.",
+    reportBtn: "Richiedi il rapporto →",
+    details: "Dettagli", type: "Tipo", surface: "Superficie utile", land: "Terreno", rooms: "Locali", baths: "Bagni", floor: "Piano", year: "Anno di costruzione", location: "Posizione",
+    description: "Descrizione",
+    whyTitle: "Venduto con VALUEFY",
+    why: [
+      ["", "Tutti i nostri immobili sono venduti senza commissione per chi acquista."],
+      ["Documenti verificati", "L'estratto del libro fondiario e gli atti di proprietà sono verificati prima della pubblicazione."],
+      ["Informazioni complete", "Superfici, anno di costruzione e dotazioni, presentati correttamente — nessuna sorpresa alla visita."],
+      ["Assistenza fino al notaio", "Ti aiutiamo con i documenti, l'appuntamento dal notaio e, se serve, con la valutazione per il mutuo."],
+    ],
+    team: "Il team VALUEFY", consultant: "Consulente vendite", call: "Chiama:", reportSide: "Richiedi il rapporto di valutazione",
+    similar: "Altri immobili",
+  },
 };
 
 /** Published listing, or an unpublished one opened with a preview link from the CRM. */
@@ -92,8 +114,9 @@ export async function listingMetadata(slug: string, lang: Lang): Promise<Metadat
   const description = [`${price} · ${where}`, specLine(l, lang), t.metaFee(commissionNote(lang)), l.report ? t.metaReport : ""]
     .filter(Boolean)
     .join(" · ");
-  // Share card generated in the admin, in the page's language (English falls back to the Romanian one).
-  const card = lang === "en" ? l.socialImageEn ?? l.socialImage : l.socialImage;
+  // Share card generated in the admin, in the language of the content (English falls back to the Romanian one;
+  // Italian uses the English card: see contentLang).
+  const card = contentLang(lang) === "en" ? l.socialImageEn ?? l.socialImage : l.socialImage;
   const image = card
     ? { url: abs(card), width: 1200, height: 630, alt: l.title }
     : { url: abs(l.photos[0] ?? "/opengraph-image.png"), alt: l.title };
@@ -102,11 +125,11 @@ export async function listingMetadata(slug: string, lang: Lang): Promise<Metadat
   return {
     title: `${l.title} | VALUEFY`,
     description,
-    alternates: { canonical: path, languages: { ro: roPath, en: localize("en", roPath) } },
+    alternates: { canonical: path, languages: alternatesOf(roPath) },
     openGraph: {
       type: "website",
       siteName: "VALUEFY",
-      locale: lang === "en" ? "en_GB" : "ro_RO",
+      locale: ogLocale(lang),
       title: `${l.title} — ${price}`,
       description,
       url: abs(path),

@@ -1,6 +1,8 @@
 import { getDb } from "@/lib/db";
 import { canPreview } from "@/lib/preview";
 import { getSocialImage } from "@/lib/listings-db";
+import { contentLang } from "@/lib/listing-format";
+import { asLang } from "@/i18n/lang";
 
 export const runtime = "nodejs";
 
@@ -9,7 +11,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const { id } = await params;
   const db = await getDb();
   if (!db || !/^[0-9a-f-]{36}$/.test(id)) return new Response("Not found", { status: 404 });
-  const lang = new URL(req.url).searchParams.get("lang") === "en" ? "en" : "ro";
+  // the cards exist in Romanian and English; any other language gets the English one (contentLang)
+  const lang = contentLang(asLang(new URL(req.url).searchParams.get("lang")));
   const img = await getSocialImage(db, id, await canPreview(db), lang);
   if (img && !img.data) return new Response("Not found", { status: 404 });
   if (!img) return new Response("Not found", { status: 404 });

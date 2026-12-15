@@ -6,6 +6,7 @@ import type { Lang } from "@/i18n/lang";
 const TEXT = {
   ro: { forSale: (type: string) => `${type} de vânzare`, verified: "Proprietăți verificate", report: "Raport de evaluare ANEVAR" },
   en: { forSale: (type: string) => `${label(type, "en")} for sale`, verified: "Verified properties", report: "ANEVAR valuation report" },
+  it: { forSale: (type: string) => `${label(type, "it")} in vendita`, verified: "Immobili verificati", report: "Rapporto di valutazione ANEVAR" },
 };
 
 export const CARD_FORMATS = {
@@ -69,7 +70,7 @@ function pill(ctx: CanvasRenderingContext2D, text: string, x: number, y: number,
   return w;
 }
 
-/** Renders the card and returns a canvas. For English, pass a listing already run through inLang(). */
+/** Renders the card and returns a canvas. For English or Italian, pass a listing already run through inLang(). */
 export async function drawCard(l: Listing, format: CardFormat, lang: Lang = "ro"): Promise<HTMLCanvasElement> {
   const t = TEXT[lang];
   const { w, h } = CARD_FORMATS[format];

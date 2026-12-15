@@ -4,7 +4,7 @@ import { getBySlug } from "@/lib/listings-db";
 import { esc, officeEmails, sendEmail } from "@/lib/email";
 import { site } from "@/config/site";
 import { inLang } from "@/lib/listing-format";
-import type { Lang } from "@/i18n/lang";
+import { asLang, type Lang } from "@/i18n/lang";
 
 export const runtime = "nodejs";
 
@@ -30,6 +30,16 @@ const T = {
     thanks: (n: string) => `Thank you, ${n}!`,
     questions: (phone: string) => `Any questions? Reply to this email or call us on ${phone}.`,
   },
+  it: {
+    name: "Inserisci il tuo nome.", phone: "Il numero di telefono sembra incompleto.", email: "Aggiungi un indirizzo email valido.",
+    consent: "È necessario il consenso al trattamento dei dati.", unavailable: "Il servizio non è disponibile al momento.",
+    gone: "L'immobile non è più disponibile.", noReport: "L'immobile non ha un rapporto di valutazione.",
+    introReport: "Abbiamo ricevuto la tua richiesta del rapporto di valutazione. Verifichiamo i dati e te lo inviamo via email al più presto.",
+    introViewing: "Abbiamo ricevuto la tua richiesta di visita. Un consulente VALUEFY ti contatterà al più presto per fissare l'appuntamento.",
+    subjectReport: "La tua richiesta del rapporto di valutazione", subjectViewing: "La tua richiesta di visita",
+    thanks: (n: string) => `Grazie, ${n}!`,
+    questions: (phone: string) => `Domande? Rispondi a questa email o chiamaci al ${phone}.`,
+  },
 };
 
 // Viewing requests and valuation-report requests from /imobiliare pages.
@@ -44,7 +54,7 @@ export async function POST(req: Request) {
   const kind = str("kind") === "report" ? "report" : "viewing";
   const name = str("name", 120), email = str("email", 160).toLowerCase(), phone = str("phone", 40);
   const reason = str("reason", 120), message = str("message", 2000);
-  const lang: Lang = str("lang") === "en" ? "en" : "ro";
+  const lang: Lang = asLang(str("lang"));
   const t = T[lang];
   if (b.website) return NextResponse.json({ ok: true }); // honeypot
   if (!name) return NextResponse.json({ error: t.name }, { status: 400 });
@@ -67,7 +77,7 @@ export async function POST(req: Request) {
 
   const origin = new URL(req.url).origin;
   const what = kind === "report" ? "Cerere raport de evaluare" : "Cerere vizionare";
-  const rows: [string, string][] = [["Proprietate", listing.title], ["Nume", name], ["Telefon", phone], ["Email", email || "—"], ...(reason ? ([["Motiv", reason]] as [string, string][]) : []), ...(message ? ([["Mesaj", message]] as [string, string][]) : []), ["Limba", lang === "en" ? "Engleză" : "Română"]];
+  const rows: [string, string][] = [["Proprietate", listing.title], ["Nume", name], ["Telefon", phone], ["Email", email || "—"], ...(reason ? ([["Motiv", reason]] as [string, string][]) : []), ...(message ? ([["Mesaj", message]] as [string, string][]) : []), ["Limba", lang === "en" ? "Engleză" : lang === "it" ? "Italiană" : "Română"]];
   const officeSent = await sendEmail({
     to: officeEmails(),
     replyTo: email || undefined,

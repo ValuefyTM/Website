@@ -8,13 +8,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, ogLocale, type Lang } from "@/i18n/lang";
 import s from "@/components/Landing.module.css";
 
-// Shared by /evaluare-pentru-impozitare and /en/tax-valuation — see page.tsx in both route trees.
+// Shared by /evaluare-pentru-impozitare, /en/tax-valuation and /it/valutazione-fiscale — see page.tsx in the three route trees.
 
 const PATH = "/evaluare-pentru-impozitare";
-// Stored purpose value passed to the assistant — stays Romanian in both languages.
+// Stored purpose value passed to the assistant — stays Romanian in every language.
 const PURPOSE = "Impozitare";
 
 const T = {
@@ -200,6 +200,97 @@ const T = {
     ctaTitle: "Need a valuation report for tax purposes?",
     ctaText: "Tell us which building it is and where it is. We'll send you a quote with the cost, timeframe and documents needed.",
   },
+  it: {
+    title: "Valutazione di edifici ai fini fiscali | VALUEFY",
+    description:
+      "Rapporto di valutazione per determinare il valore imponibile degli edifici ai fini dell'imposta locale sugli immobili, redatto da un valutatore autorizzato ANEVAR. Per aziende e privati, a Timișoara e in tutta la Romania.",
+    who: [
+      ["Aziende proprietarie di edifici", "Sedi, uffici, capannoni, magazzini o spazi commerciali di proprietà di persone giuridiche."],
+      ["Edifici nuovi o ristrutturati", "Costruzioni ultimate, ampliamenti o ristrutturazioni che modificano il valore dell'edificio."],
+      ["Aggiornamento del valore imponibile", "Quando il valore registrato presso l'ufficio tributi deve essere aggiornato con un nuovo rapporto."],
+      ["Privati con spazi non residenziali", "Spazi utilizzati per attività economiche o edifici a destinazione mista."],
+    ],
+    docs: [
+      "Estratto recente del libro fondiario (carte funciară)",
+      "Titolo di proprietà (contratto, certificato di eredità, permesso di costruire e verbale di collaudo)",
+      "Documentazione catastale e planimetria dell'edificio",
+      "Permesso di costruire, per gli edifici nuovi o ampliati",
+      "Elenco dei lavori di ammodernamento, se ce ne sono stati",
+      "Per le aziende: la scheda del cespite o i dati della contabilità",
+    ],
+    steps: [
+      ["Invii la richiesta", "Ci dici di quale edificio si tratta e dove si trova. Bastano pochi minuti, con l'assistente del sito."],
+      ["Ricevi il preventivo", "Ti comunichiamo il costo, i tempi e l'elenco esatto dei documenti per il tuo edificio."],
+      ["Sopralluogo dell'edificio", "Il valutatore visita la proprietà e verifica i documenti ricevuti."],
+      ["Rapporto di valutazione", "Ricevi il rapporto firmato da un valutatore autorizzato, pronto da depositare all'ufficio tributi locale."],
+    ],
+    faq: [
+      [
+        "Chi ha bisogno di una valutazione ai fini fiscali?",
+        "Soprattutto le aziende proprietarie di edifici: secondo il Codice fiscale rumeno, l'imposta sui loro immobili si calcola sul valore imponibile, che viene determinato e aggiornato con un rapporto di valutazione. In alcuni casi il rapporto può servire anche ai privati, ad esempio per gli spazi utilizzati in attività economiche.",
+      ],
+      [
+        "Ogni quanto va rifatta la valutazione?",
+        "La legge prevede l'aggiornamento periodico del valore imponibile; se non viene aggiornato in tempo, l'imposta può essere calcolata con un'aliquota maggiorata. La periodicità e le aliquote esatte sono stabilite dal Codice fiscale rumeno e dalle delibere del consiglio comunale, perciò le verifichiamo per il tuo caso, insieme al tuo commercialista.",
+      ],
+      [
+        "Dove si deposita il rapporto?",
+        "Presso l'ufficio tributi locale (direcția de taxe și impozite locale) del comune in cui si trova l'edificio, insieme alla dichiarazione fiscale, entro il termine previsto dalla legge.",
+      ],
+      [
+        "Quanto costa e in quanto tempo ricevo il rapporto?",
+        "Dipende dal tipo e dalle dimensioni dell'edificio, dalla posizione e dai documenti disponibili. Inviaci alcune informazioni e ti comunichiamo il preventivo, con costo e tempi, prima dell'inizio del lavoro.",
+      ],
+      [
+        "Fate valutazioni anche fuori Timișoara?",
+        "Sì, eseguiamo valutazioni in tutta la Romania. Abbiamo uffici a Timișoara e Cluj-Napoca e nel resto del paese lavoriamo con valutatori partner autorizzati ANEVAR, con lo stesso processo e lo stesso standard di qualità.",
+      ],
+    ],
+    serviceName: "Valutazione di edifici ai fini fiscali",
+    serviceType: "Valutazione immobiliare a fini fiscali",
+    breadcrumbName: "Valutazione fiscale",
+    home: "Home",
+    services: "Servizi",
+    crumb: "Imposte",
+    h1: "Valutazione degli edifici",
+    h1Span: "ai fini fiscali.",
+    lead: "Rapporto di valutazione per determinare il valore imponibile degli edifici, redatto da un valutatore autorizzato ANEVAR e pronto da depositare all'ufficio tributi locale.",
+    requestQuote: "Richiedi un preventivo →",
+    docsLink: "Quali documenti servono",
+    badgeStrong: "Società autorizzata ANEVAR",
+    badgeText: "Rapporti conformi agli Standard di Valutazione",
+    heroAlt: "Edificio per uffici",
+    getTitle: "Cosa ricevi",
+    get: [
+      "Rapporto di valutazione conforme agli Standard di Valutazione",
+      "Firmato da un valutatore autorizzato ANEVAR",
+      "Il valore necessario per la dichiarazione fiscale",
+      "Disponibile anche nel portale clienti",
+    ],
+    whyEyebrow: "Perché è importante",
+    whyTitle: "Il valore del rapporto è la base dell'imposta sull'immobile.",
+    whyP1: (
+      <>
+        Per gli edifici di proprietà delle aziende, l&apos;imposta locale si calcola sul <strong>valore imponibile</strong> dell&apos;edificio. Il Codice fiscale rumeno prevede che questo valore sia determinato e aggiornato periodicamente con un <strong>rapporto di valutazione redatto da un valutatore autorizzato</strong>.
+      </>
+    ),
+    whyP2:
+      "Un rapporto corretto e aggiornato significa un'imposta calcolata sul valore reale dell'edificio. Se il valore non viene aggiornato entro il termine di legge, l'imposta può essere calcolata con un'aliquota maggiorata.",
+    whyNote:
+      "Le regole esatte (aliquote, scadenze, eccezioni) dipendono dal tipo di edificio, dal proprietario e dalle delibere del consiglio comunale. Le verifichiamo per il tuo caso e, per gli obblighi fiscali, ti consigliamo di consultare anche il tuo commercialista.",
+    whoEyebrow: "Per chi",
+    whoTitle: "Quando serve una valutazione a fini fiscali.",
+    docsEyebrow: "Documenti",
+    docsTitle: "Quali documenti servono.",
+    docsSmall: "L'elenco esatto dipende dall'edificio. Lo ricevi con il preventivo e puoi inviare i documenti online.",
+    stepsEyebrow: "Come funziona",
+    stepsTitle: "Dalla richiesta al rapporto.",
+    startRequest: "Inizia la richiesta →",
+    faqEyebrow: "Domande frequenti",
+    faqTitle: "Sulla valutazione ai fini fiscali.",
+    ctaTitle: "Ti serve il rapporto per le imposte?",
+    ctaText: "Dicci di quale edificio si tratta e dove si trova. Ti inviamo il preventivo con costo, tempi e documenti necessari.",
+  },
 };
 
 export function taxMetadata(lang: Lang): Metadata {
@@ -208,13 +299,13 @@ export function taxMetadata(lang: Lang): Metadata {
   return {
     title: t.title,
     description: t.description,
-    alternates: { canonical: url, languages: { ro: PATH, en: localize("en", PATH) } },
+    alternates: { canonical: url, languages: alternatesOf(PATH) },
     openGraph: {
       title: t.title,
       description: t.description,
       url,
       siteName: "VALUEFY",
-      locale: lang === "en" ? "en_GB" : "ro_RO",
+      locale: ogLocale(lang),
       type: "website",
       images: ["/opengraph-image.png"],
     },
@@ -234,7 +325,7 @@ function jsonLd(lang: Lang) {
         description: t.description,
         url,
         inLanguage: lang,
-        areaServed: ["Timișoara", "Cluj-Napoca", "România"],
+        areaServed: ["Timișoara", "Cluj-Napoca", lang === "ro" ? "România" : "Romania"],
         provider: { "@type": "ProfessionalService", name: site.name, url: site.url, telephone: site.phone, email: site.email },
       },
       {

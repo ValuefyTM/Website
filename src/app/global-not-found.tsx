@@ -1,4 +1,4 @@
-// 404 for URLs that match no route at all (the site has two root layouts, RO and /en).
+// 404 for URLs that match no route at all (the site has three root layouts: RO, /en and /it).
 import type { Metadata } from "next";
 import { LangProvider } from "@/i18n/client";
 import { NotFoundView } from "@/components/NotFound";

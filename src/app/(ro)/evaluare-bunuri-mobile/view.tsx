@@ -9,11 +9,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, ogLocale, type Lang } from "@/i18n/lang";
 import s from "@/components/Landing.module.css";
 import m from "./page.module.css";
 
-// Shared by /evaluare-bunuri-mobile and /en/movable-asset-valuation — see page.tsx in both route trees.
+// Shared by /evaluare-bunuri-mobile, /en/movable-asset-valuation and /it/valutazione-beni-mobili — see page.tsx in the three route trees.
 
 const PATH = "/evaluare-bunuri-mobile";
 
@@ -254,6 +254,124 @@ const T = {
     ctaTitle: "Have machinery or equipment to value?",
     ctaText: "Tell us what the assets are and where they are. We'll send you a quote with the cost, timeframe and documents needed.",
   },
+  it: {
+    title: "Valutazione di beni mobili: macchinari, attrezzature, veicoli | VALUEFY",
+    description:
+      "Valutazione di macchine edili e agricole, linee di produzione, veicoli e attrezzature, eseguita da un valutatore autorizzato ANEVAR. Per finanziamenti, bilancio, vendita o insolvenza.",
+    categories: [
+      {
+        img: "excavator",
+        t: "Macchine edili",
+        items: ["Escavatori", "Terne", "Pale caricatrici", "Gru", "Finitrici", "Betoniere"],
+      },
+      {
+        img: "tractor",
+        t: "Macchine agricole",
+        items: ["Trattori", "Mietitrebbie", "Seminatrici", "Aratri ed erpici", "Presse imballatrici", "Impianti di irrigazione"],
+      },
+      {
+        img: "production-line",
+        t: "Linee di produzione",
+        items: ["Linee tecnologiche complete", "Presse", "Robot industriali", "Nastri trasportatori", "Impianti di confezionamento"],
+      },
+      {
+        img: "truck",
+        t: "Veicoli e flotte",
+        items: ["Autovetture", "Furgoni", "Camion e trattori stradali", "Rimorchi e semirimorchi", "Flotte intere"],
+      },
+      {
+        img: "forklift",
+        t: "Magazzino e logistica",
+        items: ["Carrelli elevatori", "Transpallet elettrici", "Scaffalature", "Attrezzature di movimentazione"],
+      },
+      {
+        img: "equipment",
+        t: "Attrezzature e arredi",
+        items: ["Macchine CNC", "Apparecchiature medicali", "Apparecchiature IT", "Cucine professionali HoReCa", "Mobili e arredi"],
+      },
+    ],
+    purposes: [
+      ["Credito e leasing", "I beni offerti in garanzia alla banca o alla società di leasing."],
+      ["Bilancio", "La rivalutazione dei cespiti per il bilancio d'esercizio."],
+      ["Vendita o conferimento", "Il valore di mercato prima di una transazione o di un conferimento in natura."],
+      ["Insolvenza ed esecuzione", "Valutazioni per liquidatori, amministratori giudiziari e ufficiali giudiziari."],
+      ["Assicurazione", "Il valore dei beni per stabilire la somma assicurata."],
+      ["Divisione, successione, contenziosi", "Rapporti per la divisione dei beni o per il tribunale."],
+    ],
+    docs: [
+      "L'elenco dei beni (inventario o registro dei cespiti)",
+      "Le fatture di acquisto, se disponibili",
+      "Schede tecniche: marca, modello, anno di fabbricazione, numero di serie",
+      "Per i veicoli: certificato di immatricolazione e carta d'identità del veicolo",
+      "Ore di funzionamento o chilometraggio, storico di riparazioni e revisioni",
+      "Foto recenti, se il sopralluogo non avviene subito",
+    ],
+    steps: [
+      ["Invii la richiesta", "Ci dici quali beni sono, quanti e dove si trovano. Puoi caricare l'elenco dall'assistente."],
+      ["Ricevi il preventivo", "Ti comunichiamo il costo, i tempi e i documenti necessari per i tuoi beni."],
+      ["Sopralluogo dei beni", "Il valutatore identifica i beni sul posto e ne verifica lo stato tecnico."],
+      ["Rapporto di valutazione", "Ricevi il rapporto firmato da un valutatore autorizzato, per la banca, il revisore o il tribunale."],
+    ],
+    faq: [
+      [
+        "Quali beni mobili valutate?",
+        "Macchine edili e agricole, linee e attrezzature di produzione, veicoli e flotte, attrezzature di magazzino, apparecchiature medicali, IT, HoReCa, mobili e altri arredi. Se non trovi il tuo bene nell'elenco, descrivilo nella richiesta e ti diamo conferma.",
+      ],
+      [
+        "Valutate un solo macchinario o un intero inventario?",
+        "Entrambi. Possiamo valutare un solo bene, ad esempio un macchinario offerto in garanzia, oppure tutti i cespiti di un'azienda, riuniti nello stesso rapporto.",
+      ],
+      [
+        "Il sopralluogo è necessario?",
+        "Di norma sì: il valutatore identifica i beni e ne verifica lo stato tecnico, perché incide sul valore. Le modalità esatte del sopralluogo le stabiliamo nel preventivo, in base al numero dei beni e al luogo in cui si trovano.",
+      ],
+      [
+        "Il rapporto è accettato dalle banche e dalle società di leasing?",
+        "I rapporti sono redatti da valutatori autorizzati ANEVAR, secondo gli Standard di Valutazione. Se la banca o la società di leasing ha requisiti propri, ad esempio valutatori accreditati, te lo diciamo prima di inviare il preventivo.",
+      ],
+      [
+        "Quanto costa e in quanto tempo ricevo il rapporto?",
+        "Dipende dal numero e dal tipo di beni, dal luogo in cui si trovano e dai documenti disponibili. Inviaci alcune informazioni e ti comunichiamo il preventivo, con costo e tempi, prima dell'inizio del lavoro.",
+      ],
+    ],
+    serviceName: "Valutazione di beni mobili",
+    serviceType: "Valutazione di macchinari, attrezzature e veicoli",
+    home: "Home",
+    services: "Servizi",
+    crumb: "Beni mobili",
+    h1: "Valutazione dei beni mobili.",
+    h1Span: "Macchinari, attrezzature, veicoli.",
+    lead: "Da un singolo escavatore a tutti i cespiti di una fabbrica: rapporti di valutazione redatti da un valutatore autorizzato ANEVAR, per la banca, il revisore, il liquidatore o il tribunale.",
+    requestQuote: "Richiedi un preventivo →",
+    whatWeValue: "Cosa valutiamo",
+    badgeStrong: "Società autorizzata ANEVAR",
+    badgeText: "Rapporti conformi agli Standard di Valutazione",
+    heroAlt: "Capannone industriale con attrezzature",
+    getTitle: "Cosa ricevi",
+    get: [
+      "Rapporto di valutazione conforme agli Standard di Valutazione",
+      "Identificazione dei beni e del loro stato tecnico",
+      "Un unico rapporto per tutto l'inventario",
+      "Disponibile anche nel portale clienti",
+    ],
+    catTitle: "Esempi di beni mobili che valutiamo.",
+    catIntro:
+      "Valutiamo beni singoli o inventari completi, per aziende e privati. L'elenco qui sotto contiene solo esempi: se il tuo bene non compare, descrivilo nella richiesta.",
+    examples: "Esempi",
+    requestValuation: "Richiedi una valutazione →",
+    purposeEyebrow: "Scopo della valutazione",
+    purposeTitle: "Quando serve la valutazione dei beni mobili.",
+    docsEyebrow: "Documenti",
+    docsTitle: "Quali documenti sono utili.",
+    docsSmall: "L'elenco esatto dipende dai beni e dallo scopo. Lo ricevi con il preventivo e puoi inviare i documenti online.",
+    stepsEyebrow: "Come si svolge",
+    stepsTitle: "Dalla richiesta al rapporto.",
+    startRequest: "Inizia la richiesta →",
+    faqEyebrow: "Domande frequenti",
+    faqTitle: "Sulla valutazione dei beni mobili.",
+    ctaTitle: "Hai macchinari o attrezzature da valutare?",
+    ctaText: "Dicci quali beni sono e dove si trovano. Ti inviamo il preventivo con costo, tempi e documenti necessari.",
+  },
 };
 
 export function movableMetadata(lang: Lang): Metadata {
@@ -262,13 +380,13 @@ export function movableMetadata(lang: Lang): Metadata {
   return {
     title: t.title,
     description: t.description,
-    alternates: { canonical: url, languages: { ro: PATH, en: localize("en", PATH) } },
+    alternates: { canonical: url, languages: alternatesOf(PATH) },
     openGraph: {
       title: t.title,
       description: t.description,
       url,
       siteName: "VALUEFY",
-      locale: lang === "en" ? "en_GB" : "ro_RO",
+      locale: ogLocale(lang),
       type: "website",
       images: ["/opengraph-image.png"],
     },
@@ -288,7 +406,7 @@ function jsonLd(lang: Lang) {
         description: t.description,
         url,
         inLanguage: lang,
-        areaServed: ["Timișoara", "Cluj-Napoca", "România"],
+        areaServed: ["Timișoara", "Cluj-Napoca", lang === "ro" ? "România" : "Romania"],
         provider: { "@type": "ProfessionalService", name: site.name, url: site.url, telephone: site.phone, email: site.email },
       },
       {

@@ -33,9 +33,16 @@ export type Listing = {
   en?: { title?: string; description?: string[]; features?: string[] };
 };
 
+/**
+ * The language the stored content (title, description, features, share image) is shown in. There is no Italian
+ * content yet: Italian visitors get the English text where it exists (then Romanian). Replace this when Italian
+ * content columns are added.
+ */
+export const contentLang = (lang: Lang): "ro" | "en" => (lang === "ro" ? "ro" : "en");
+
 /** The listing with its text fields in the visitor's language (falls back to Romanian). */
 export function inLang(l: Listing, lang: Lang): Listing {
-  if (lang !== "en" || !l.en) return l;
+  if (contentLang(lang) !== "en" || !l.en) return l;
   return {
     ...l,
     title: l.en.title?.trim() || l.title,
@@ -52,11 +59,19 @@ export const socialUrl = (id: string, version: string, lang: "ro" | "en" = "ro")
 export const COMMISSION_NOTE = "Comision 0%";
 
 /** The "0% commission" note in the visitor's language. */
-export const commissionNote = (lang: Lang = "ro") => (lang === "en" ? "0% commission" : COMMISSION_NOTE);
+export const commissionNote = (lang: Lang = "ro") => (lang === "en" ? "0% commission" : lang === "it" ? "0% di commissione" : COMMISSION_NOTE);
 
 /** Floor as entered by the admin (Romanian, e.g. "2 din 4", "parter"), in the visitor's language. */
 export function floorText(floor: string, lang: Lang = "ro") {
-  if (lang !== "en") return floor;
+  if (lang === "ro") return floor;
+  if (lang === "it") {
+    return floor
+      .replace(/\bdin\b/gi, "di")
+      .replace(/\bparter\b/gi, "piano terra")
+      .replace(/\bdemisol\b/gi, "seminterrato")
+      .replace(/\bsubsol\b/gi, "interrato")
+      .replace(/\bmansard[aă]/gi, "mansarda");
+  }
   return floor
     .replace(/\bdin\b/gi, "of")
     .replace(/\bparter\b/gi, "ground floor")
@@ -75,6 +90,15 @@ export function specLine(l: Pick<Listing, "rooms" | "surface" | "land" | "floor"
       l.surface ? `${l.surface.toLocaleString(loc)} m²` : "",
       l.land ? `land ${l.land.toLocaleString(loc)} m²` : "",
       floor ? (/floor|basement|attic/i.test(floor) ? floor : `floor ${floor}`) : "",
+    ].filter(Boolean).join(" · ");
+  }
+  if (lang === "it") {
+    const floor = l.floor ? floorText(l.floor, "it") : "";
+    return [
+      l.rooms ? `${l.rooms} ${l.rooms === 1 ? "locale" : "locali"}` : "",
+      l.surface ? `${l.surface.toLocaleString(loc)} m²` : "",
+      l.land ? `terreno ${l.land.toLocaleString(loc)} m²` : "",
+      floor ? (/piano|interrato|mansarda/i.test(floor) ? floor : `piano ${floor}`) : "",
     ].filter(Boolean).join(" · ");
   }
   return [
@@ -97,6 +121,18 @@ export function shareMessage(l: Listing, url: string, lang: Lang = "ro") {
       `📍 ${where}`,
       `💶 ${formatEur(l.price, "en")}${spec ? " · " + spec : ""}`,
       `✅ ${commissionNote("en")} — no commission to pay when you buy${l.report ? "\n📄 ANEVAR valuation report available" : ""}`,
+      ``,
+      url,
+    ].join("\n");
+  }
+  if (lang === "it") {
+    return [
+      `Ciao! Guarda questo immobile, credo possa interessarti:`,
+      ``,
+      `🏠 ${l.title}`,
+      `📍 ${where}`,
+      `💶 ${formatEur(l.price, "it")}${spec ? " · " + spec : ""}`,
+      `✅ ${commissionNote("it")} — nessuna commissione per chi acquista${l.report ? "\n📄 Rapporto di valutazione ANEVAR disponibile" : ""}`,
       ``,
       url,
     ].join("\n");
@@ -136,6 +172,24 @@ export function socialPost(l: Listing, url: string, lang: Lang = "ro") {
       [tag(type), tag(l.city), "#realestate", "#forsale", "#romania", "#valuefy"].join(" "),
     ].join("\n");
   }
+  if (lang === "it") {
+    const type = label(l.type, "it");
+    return [
+      `${type} in vendita · ${where}`,
+      ``,
+      `${l.title}`,
+      `💶 ${formatEur(l.price, "it")}${spec ? " · " + spec : ""}`,
+      ``,
+      ...l.features.slice(0, 5).map((f) => `✓ ${f}`),
+      ...(l.features.length ? [``] : []),
+      `✅ ${commissionNote("it")} — chi acquista non paga alcuna commissione.`,
+      ...(l.report ? [`📄 L'immobile ha un rapporto di valutazione redatto da un valutatore autorizzato ANEVAR.`] : []),
+      ``,
+      `Dettagli e prenotazione visite: ${url}`,
+      ``,
+      [tag(type), tag(l.city), "#immobiliare", "#invendita", "#romania", "#valuefy"].join(" "),
+    ].join("\n");
+  }
   return [
     `${l.type} de vânzare · ${where}`,
     ``,
@@ -153,11 +207,11 @@ export function socialPost(l: Listing, url: string, lang: Lang = "ro") {
   ].join("\n");
 }
 
-/** "142.000 €" (ro) / "€142,000" (en). */
+/** "142.000 €" (ro, it) / "€142,000" (en). */
 export const formatEur = (n: number, lang: Lang = "ro") =>
   lang === "en"
     ? "€" + new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: 0 }).format(n)
-    : new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 }).format(n) + " €";
+    : new Intl.NumberFormat(numberLocale(lang), { maximumFractionDigits: 0 }).format(n) + " €";
 
 export const pricePerSqm = (l: Pick<Listing, "price" | "surface" | "land">) => {
   const area = l.surface ?? l.land;

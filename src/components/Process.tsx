@@ -101,6 +101,47 @@ const T = {
     ],
     files: ["Land registry extract.pdf", "Floor plan.pdf"],
   },
+  it: {
+    steps: [
+      ["Dicci che cosa va valutato", "Compili alcune informazioni sull'immobile."],
+      ["Ricevi il preventivo", "Definiamo i documenti necessari, il costo e i tempi."],
+      ["Ricevi il rapporto", "Eseguiamo il sopralluogo, l'analisi e il rapporto di valutazione."],
+    ],
+    howEyebrow: "Come funziona",
+    howTitle: "Dalla richiesta al rapporto, senza complicazioni.",
+    servicesTitle: "Servizi di valutazione",
+    services: [
+      ["Valutazioni immobiliari", "Appartamenti, case, terreni e altri immobili."],
+      ["Valutazioni per finanziamenti", "Rapporti di valutazione a garanzia dei finanziamenti."],
+      ["Valutazioni fiscali", "Valutazione degli edifici a fini fiscali."],
+      ["Rendicontazione finanziaria", "Valutazione dei beni per il bilancio e la contabilità."],
+      ["Immobili commerciali", "Retail, uffici, capannoni, industriale e altri immobili specializzati."],
+      ["Perizie e consulenza", "Analisi e servizi di valutazione specializzati."],
+    ],
+    svcCta: "Richiedi una valutazione →",
+    svcMore: "Dettagli",
+    portalEyebrow: "Area clienti",
+    portalTitle: "Segui la valutazione in tempo reale, dall'area clienti.",
+    portalLead: "Ogni cliente VALUEFY riceve l'accesso a un'area personale. Vedi a che punto è la pratica, ricevi i documenti finali e parli direttamente con il valutatore — senza email perse e senza telefonate di verifica.",
+    feats: [
+      ["Stato di ogni fase", "Dai documenti e dalla programmazione del sopralluogo fino all'analisi, alla verifica e al rapporto."],
+      ["Documenti a portata di clic", "Il rapporto firmato, gli allegati e le fatture sono sempre disponibili nel tuo account."],
+      ["Contatto diretto con il valutatore", "Messaggi, appuntamenti e nuovi documenti — tutto nella stessa pratica."],
+    ],
+    portalLink: "Vedi l'area clienti →",
+    portalStart: "Avvia una richiesta",
+    dashAria: "Esempio dell'interfaccia VALUEFY per seguire la richiesta",
+    dashTitle: "Appartamento · Timișoara",
+    dashBadge: "In lavorazione",
+    dash: [
+      ["Richiesta ricevuta", ""],
+      ["Documenti caricati", "2 file"],
+      ["Sopralluogo effettuato", ""],
+      ["Analisi in corso", ""],
+      ["Rapporto", ""],
+    ],
+    files: ["Estratto catastale.pdf", "Planimetria.pdf"],
+  },
 };
 
 export function HowItWorks() {

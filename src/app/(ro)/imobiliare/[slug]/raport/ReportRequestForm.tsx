@@ -14,6 +14,13 @@ const ROLES_EN: Record<string, string> = {
   "Sunt agent imobiliar": "I'm an estate agent",
   "Alt motiv": "Other reason",
 };
+const ROLES_IT: Record<string, string> = {
+  "Sunt interesat să cumpăr": "Sono interessato all'acquisto",
+  "Cumpăr cu credit bancar": "Acquisto con un mutuo",
+  "Reprezint o bancă sau un investitor": "Rappresento una banca o un investitore",
+  "Sunt agent imobiliar": "Sono un agente immobiliare",
+  "Alt motiv": "Altro motivo",
+};
 
 const T = {
   ro: {
@@ -49,6 +56,23 @@ const T = {
     confidential: "I will use the report only to assess this property and will not share it with others.",
     consentA: "I agree to the processing of my data for this request, in accordance with the ", consentLink: "Privacy Policy", consentB: ".",
     sending: "Sending…", submit: "Send request",
+  },
+  it: {
+    noName: "Inserisci il tuo nome.",
+    noEmail: "Aggiungi un indirizzo email valido — il rapporto viene inviato via email.",
+    noPhone: "Il numero di telefono sembra incompleto.",
+    noRole: "Scegli il motivo per cui richiedi il rapporto.",
+    noConfidential: "È necessario il tuo impegno sull'uso del rapporto.",
+    noConsent: "È necessario il consenso al trattamento dei dati.",
+    failed: "Non siamo riusciti a inviare la richiesta. Riprova.",
+    doneTitle: "La richiesta è stata inviata.",
+    doneA: (title: string) => `Verifichiamo i dati e ti inviamo il rapporto di valutazione per «${title}» a `, doneB: ".",
+    back: "← Torna agli immobili",
+    formTitle: "I tuoi dati", name: "Nome e cognome", email: "Email", emailPh: "nome@esempio.it", phone: "Telefono",
+    role: "Perché richiedi il rapporto?", choose: "Scegli", message: "Messaggio ", optional: "(facoltativo)", messagePh: "Domande sull'immobile o su una visita",
+    confidential: "Uso il rapporto solo per valutare questo immobile e non lo condivido con altri.",
+    consentA: "Acconsento al trattamento dei dati per questa richiesta, secondo l'", consentLink: "Informativa sulla privacy", consentB: ".",
+    sending: "Invio in corso…", submit: "Invia la richiesta",
   },
 };
 
@@ -111,7 +135,7 @@ export function ReportRequestForm({ listingTitle, slug }: { listingTitle: string
       <label>{t.role}
         <select value={f.role} onChange={set("role")}>
           <option value="">{t.choose}</option>
-          {ROLES.map((r) => <option key={r} value={r}>{lang === "en" ? ROLES_EN[r] : r}</option>)}
+          {ROLES.map((r) => <option key={r} value={r}>{lang === "en" ? ROLES_EN[r] : lang === "it" ? ROLES_IT[r] : r}</option>)}
         </select>
       </label>
       <label>{t.message}<span className={s.opt}>{t.optional}</span><textarea value={f.message} onChange={set("message")} rows={3} placeholder={t.messagePh} /></label>

@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { LEAD_ENUMS, LEAD_TEXT_FIELDS, MOBILE, isSale, type Lead } from "@/lib/lead";
+import { asLang, type Lang } from "@/i18n/lang";
 
 export const runtime = "nodejs";
 
@@ -12,8 +13,9 @@ const MAX_CHARS = 2000;
 const FALLBACK = {
   ro: "Momentan nu pot răspunde. Poți continua solicitarea folosind opțiunile de mai jos.",
   en: "I can't reply right now. You can continue your request using the options below.",
+  it: "Al momento non riesco a rispondere. Puoi continuare la richiesta usando le opzioni qui sotto.",
 };
-const NOTED = { ro: "Am notat.", en: "Noted." };
+const NOTED = { ro: "Am notat.", en: "Noted.", it: "Ho preso nota." };
 
 const properties: Record<string, { type: "string"; enum?: readonly string[] }> = {};
 for (const k of LEAD_TEXT_FIELDS) properties[k] = LEAD_ENUMS[k] ? { type: "string", enum: LEAD_ENUMS[k] } : { type: "string" };
@@ -34,11 +36,15 @@ MOD VÂNZARE: vizitatorul vrea să VÂNDĂ o proprietate imobiliară prin VALUEF
 const EN_NOTE = `
 LIMBA: vizitatorul folosește versiunea în engleză a site-ului și scrie în engleză. Răspunde DOAR în engleză (British English), cald și profesionist, în maxim 2 propoziții scurte. Pentru set_lead_fields folosește în continuare exact valorile enum în română (ex. "Apartament", "Credit bancar", "Persoană fizică"), chiar dacă vizitatorul scrie în engleză.`;
 
-function systemPrompt(step: string, lead: Lead, lang: "ro" | "en" = "ro") {
+const IT_NOTE = `
+LIMBA: vizitatorul folosește versiunea în italiană a site-ului și scrie în italiană. Răspunde DOAR în italiană, cald și profesionist (adresare cu „tu”), în maxim 2 propoziții scurte. Pentru set_lead_fields folosește în continuare exact valorile enum în română (ex. "Apartament", "Credit bancar", "Persoană fizică"), chiar dacă vizitatorul scrie în italiană.`;
+const LANG_NOTE: Record<Lang, string> = { ro: "", en: "\n" + EN_NOTE, it: "\n" + IT_NOTE };
+
+function systemPrompt(step: string, lead: Lead, lang: Lang = "ro") {
   return `${isSale(lead) ? SALE_NOTE + "\n" : ""}Ești asistentul de evaluare VALUEFY — firmă de evaluare autorizată ANEVAR — evaluează proprietăți imobiliare (apartamente, case, terenuri, spații comerciale, hale) și bunuri mobile (utilaje, echipamente, autovehicule, mijloace fixe) — cu birouri în Timișoara (sediu central) și Cluj-Napoca și o rețea de evaluatori colaboratori autorizați ANEVAR, deci evaluează oriunde în România. Funcționezi ca un formular conversațional ghidat.
 Pasul curent în interfață: ${step}. Date colectate: ${JSON.stringify(lead)}.
 Dacă utilizatorul oferă informații, apelează set_lead_fields cu valori normalizate (pentru câmpurile enum folosește exact una dintre opțiuni; suprafețele doar ca număr; deadline: "Standard", "Urgent" sau o dată). Pentru utilaje, echipamente, autovehicule sau alte bunuri mobile folosește property_type "Bunuri mobile"; pentru "Bunuri mobile" și "Altă proprietate" pune în property_description o descriere scurtă a ce vrea să evalueze.
-Apoi răspunde în română, cald și profesionist, în maxim 2 propoziții scurte. NU pune următoarea întrebare — interfața o afișează automat. Nu oferi prețuri, valori estimate sau termene exacte: costul și termenul sunt comunicate în ofertă, pentru că depind de tipul proprietății, scop, localizare și complexitate. Nu afirma că ai verificat autenticitatea documentelor. Fără markdown.${lang === "en" ? "\n" + EN_NOTE : ""}`;
+Apoi răspunde în română, cald și profesionist, în maxim 2 propoziții scurte. NU pune următoarea întrebare — interfața o afișează automat. Nu oferi prețuri, valori estimate sau termene exacte: costul și termenul sunt comunicate în ofertă, pentru că depind de tipul proprietății, scop, localizare și complexitate. Nu afirma că ai verificat autenticitatea documentelor. Fără markdown.${LANG_NOTE[lang]}`;
 }
 
 // Normalise what the model extracted: keep non-empty strings, respect enums.
@@ -86,7 +92,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "no_user_message" }, { status: 400 });
   }
 
-  const lang = body.lang === "en" || body.lead?.lang === "en" ? "en" : "ro";
+  const lang = asLang(body.lang) !== "ro" ? asLang(body.lang) : asLang(body.lead?.lang);
   const system = systemPrompt(String(body.step || "type").slice(0, 20), body.lead || {}, lang);
   let fields: Lead = {};
   const messages = [...history];

@@ -23,6 +23,15 @@ const T = {
     dialog: (title: string) => `Photos — ${title}`, close: "Close gallery",
     prev: "Previous photo", next: "Next photo", nth: (i: number) => `Photo ${i}`,
   },
+  it: {
+    soon: "Le fotografie saranno aggiunte a breve",
+    open: (i: number, n: number) => `Apri la foto ${i} di ${n}`,
+    photo: (title: string, i: number) => `${title} — foto ${i}`,
+    photoOf: (title: string, i: number, n: number) => `${title} — foto ${i} di ${n}`,
+    seeOne: "Vedi la foto", seeAll: (n: number) => `Vedi tutte le ${n} foto`,
+    dialog: (title: string) => `Foto — ${title}`, close: "Chiudi la galleria",
+    prev: "Foto precedente", next: "Foto successiva", nth: (i: number) => `Foto ${i}`,
+  },
 };
 
 /** Photo grid on the page + full-screen carousel with every photo. */

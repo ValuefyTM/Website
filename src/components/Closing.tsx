@@ -47,6 +47,26 @@ const T = {
       },
     ],
   },
+  it: {
+    ctaTitle: "Hai bisogno di una valutazione?",
+    ctaText: "Dicci qualcosa sull'immobile. Bastano pochi minuti.",
+    ctaBtn: "Avvia la richiesta →",
+    tagline: "Servizi professionali di valutazione immobiliare.",
+    cols: [
+      {
+        t: "SERVIZI",
+        links: [["Valutazioni immobiliari", "/#servicii"], ["Finanziamenti", "/#servicii"], ["Tassazione", "/evaluare-pentru-impozitare"], ["Rateizzazione ANAF", "/evaluare-esalonare-anaf"], ["Rendicontazione finanziaria", "/#servicii"], ["Immobili commerciali", "/#servicii"], ["Beni mobili", "/evaluare-bunuri-mobile"]],
+      },
+      {
+        t: "AZIENDA",
+        links: [["Area clienti", site.portalUrl], ["Portale immobiliare", "/imobiliare"], ["Chi siamo", "/#despre"], ["Contatti", "/#contact"], ["Domande frequenti", "/#faq"]],
+      },
+      {
+        t: "NOTE LEGALI",
+        links: [["Informativa sulla privacy", "/politica-de-confidentialitate"], ["Cookie policy", "/politica-cookies"], ["Termini e condizioni", "/termeni-si-conditii"]],
+      },
+    ],
+  },
 };
 
 export function FinalCta() {

@@ -3,7 +3,7 @@ import { CompanyDetails, LegalLayout, LegalTable, legalMetadata, type LegalSecti
 import { setLang } from "@/i18n/server";
 import { localize, type Lang } from "@/i18n/lang";
 
-// Shared by /politica-cookies and /en/cookie-policy — see page.tsx in both route trees.
+// Shared by /politica-cookies, /en/cookie-policy and /it/cookie-policy — see page.tsx in both route trees.
 
 const PATH = "/politica-cookies";
 
@@ -20,7 +20,20 @@ const META = {
     description:
       "Which cookies and local storage the VALUEFY website uses: strictly necessary items only, with no advertising or analytics cookies.",
   },
+  it: {
+    title: "Cookie policy | VALUEFY",
+    h1: "Cookie policy",
+    description:
+      "Quali cookie e quale archiviazione locale utilizza il sito VALUEFY: solo elementi strettamente necessari, senza cookie pubblicitari o di analisi.",
+  },
 };
+
+const LEAD = {
+  ro: "Această politică explică ce cookie-uri și tehnologii similare folosește site-ul valuefy.ro și de ce.",
+  en: "This policy explains which cookies and similar technologies the valuefy.ro website uses, and why.",
+  it: "Questa policy spiega quali cookie e tecnologie simili utilizza il sito valuefy.ro e perché.",
+};
+const SECTIONS = { ro: sectionsRo, en: sectionsEn, it: sectionsIt };
 
 function sectionsRo(lang: Lang): LegalSection[] {
   return [
@@ -180,6 +193,85 @@ function sectionsEn(lang: Lang): LegalSection[] {
   ];
 }
 
+function sectionsIt(lang: Lang): LegalSection[] {
+  return [
+    {
+      id: "pe-scurt",
+      title: "In breve",
+      body: (
+        <>
+          <p>
+            Il sito valuefy.ro <strong>non utilizza cookie pubblicitari o di analisi</strong> (statistiche di traffico) e non ti traccia su altri siti. Utilizziamo solo alcuni elementi strettamente necessari al funzionamento e alla sicurezza del sito.
+          </p>
+          <CompanyDetails lang={lang} />
+        </>
+      ),
+    },
+    {
+      id: "ce-sunt",
+      title: "Che cosa sono i cookie",
+      body: (
+        <p>
+          I cookie sono piccoli file che un sito salva nel tuo browser. Simili sono gli elementi di archiviazione locale (ad esempio <code>sessionStorage</code>), che conservano informazioni nel browser senza inviarle automaticamente al server.
+        </p>
+      ),
+    },
+    {
+      id: "ce-folosim",
+      title: "Che cosa utilizziamo",
+      body: (
+        <>
+          <LegalTable
+            head={["Nome", "Tipo e fornitore", "Finalità", "Durata"]}
+            rows={[
+              [<code key="a">vf_admin</code>, "Cookie strettamente necessario, VALUEFY (httpOnly)", "Mantiene la sessione di autenticazione nell'area di amministrazione. È impostato solo per il team VALUEFY, non per i visitatori.", "7 giorni"],
+              [<code key="b">vf_ai_status</code>, "sessionStorage, VALUEFY", "Ricorda se l'assistente del sito è disponibile, per non verificarlo a ogni pagina. Non contiene dati personali.", "5 minuti, solo nella scheda corrente"],
+              [<><code>__cf_bm</code> e cookie di sicurezza analoghi</>, "Cookie strettamente necessario, Cloudflare", "Protezione del sito da bot e attacchi.", "Circa 30 minuti"],
+            ]}
+          />
+          <p>Cloudflare, il nostro fornitore di hosting, può impostare anche altri cookie tecnici di sicurezza quando rileva traffico sospetto. Non sono utilizzati per la pubblicità né per creare un tuo profilo.</p>
+        </>
+      ),
+    },
+    {
+      id: "acord",
+      title: "Perché non ti chiediamo il consenso",
+      body: (
+        <p>
+          La legge (la Direttiva ePrivacy, recepita in Romania con la Legea nr. 506/2004) non richiede il consenso per i cookie e l&apos;archiviazione strettamente necessari a fornire un servizio che hai richiesto. Poiché utilizziamo solo elementi di questo tipo, non mostriamo un banner di consenso. Se in futuro aggiungeremo strumenti di analisi o altri cookie non strettamente necessari, aggiorneremo questa policy e ti chiederemo il consenso prima di attivarli.
+        </p>
+      ),
+    },
+    {
+      id: "linkuri-externe",
+      title: "Link ad altri siti",
+      body: (
+        <p>
+          Sul sito sono presenti link a servizi esterni, ad esempio WhatsApp, Facebook o LinkedIn (per condividere un annuncio). Questi servizi possono impostare i propri cookie solo se segui il link e arrivi sul loro sito, secondo le rispettive policy. Non carichiamo script o pulsanti di queste reti sulle nostre pagine. Alcune fotografie illustrative possono essere caricate direttamente dai server di Unsplash (images.unsplash.com); in tal caso il tuo browser invia a Unsplash i consueti dati tecnici di una richiesta, come l&apos;indirizzo IP.
+        </p>
+      ),
+    },
+    {
+      id: "control",
+      title: "Come puoi gestire i cookie",
+      body: (
+        <p>
+          Puoi cancellare o bloccare i cookie dalle impostazioni del browser. Se blocchi i cookie di sicurezza di Cloudflare, alcune pagine o alcuni moduli potrebbero non funzionare correttamente. I dati in <code>sessionStorage</code> vengono cancellati automaticamente alla chiusura della scheda.
+        </p>
+      ),
+    },
+    {
+      id: "contact",
+      title: "Contatti e altre informazioni",
+      body: (
+        <p>
+          Per qualsiasi domanda puoi scriverci a <a href={`mailto:${site.email}`}>{site.email}</a>. I dettagli su come utilizziamo i dati personali sono nell&apos;<a href={localize(lang, "/politica-de-confidentialitate")}>Informativa sulla privacy</a>.
+        </p>
+      ),
+    },
+  ];
+}
+
 export function cookiesMetadata(lang: Lang) {
   const m = META[lang];
   return legalMetadata(lang, PATH, m.title, m.description);
@@ -187,17 +279,14 @@ export function cookiesMetadata(lang: Lang) {
 
 export function CookiesView({ lang }: { lang: Lang }) {
   setLang(lang);
-  const lead =
-    lang === "en"
-      ? "This policy explains which cookies and similar technologies the valuefy.ro website uses, and why."
-      : "Această politică explică ce cookie-uri și tehnologii similare folosește site-ul valuefy.ro și de ce.";
+  const lead = LEAD[lang];
   return (
     <LegalLayout
       lang={lang}
       roPath={PATH}
       title={META[lang].h1}
       lead={lead}
-      sections={lang === "en" ? sectionsEn(lang) : sectionsRo(lang)}
+      sections={SECTIONS[lang](lang)}
     />
   );
 }

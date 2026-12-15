@@ -16,6 +16,10 @@ const T = {
     share: "Share", wa: "Recommend on WhatsApp", copied: "Link copied ✓", copy: "Copy link", other: "Other apps…",
     making: "Preparing…", image: "Image for Instagram / Facebook", postCopied: "Text copied ✓", post: "Copy the post text",
   },
+  it: {
+    share: "Condividi", wa: "Consiglia su WhatsApp", copied: "Link copiato ✓", copy: "Copia il link", other: "Altre app…",
+    making: "In preparazione…", image: "Immagine per Instagram / Facebook", postCopied: "Testo copiato ✓", post: "Copia il testo per il post",
+  },
 };
 
 /** Share menu: WhatsApp recommendation, social networks, copy link, plus a ready-made image and text for a social post.

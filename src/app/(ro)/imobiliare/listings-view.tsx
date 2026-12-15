@@ -8,12 +8,12 @@ import { listPublished } from "@/lib/listings-db";
 import { commissionNote, formatEur, inLang, specLine, type Listing } from "@/lib/listing-format";
 import { label } from "@/i18n/labels";
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, type Lang } from "@/i18n/lang";
 import { ListingsBrowser } from "./ListingsBrowser";
 import { SellButton } from "./SellButton";
 import s from "./imobiliare.module.css";
 
-// Shared by /imobiliare and /en/properties — see page.tsx in both route trees.
+// Shared by /imobiliare, /en/properties and /it/immobili — see page.tsx in the route trees.
 
 const T = {
   ro: {
@@ -78,6 +78,37 @@ const T = {
     sellText: "We set a well-argued listing price, prepare the documents and the presentation, then handle the viewings and the negotiation.",
     sellCta: "Talk to us →",
   },
+  it: {
+    metaTitle: "Immobili in vendita | VALUEFY",
+    metaDescription: "Appartamenti, case, terreni e spazi commerciali in vendita, con 0% di commissione per chi acquista, presentati in modo trasparente dal team VALUEFY.",
+    home: "Home", crumb: "Immobili in vendita",
+    titleA: "Immobili in vendita, ", titleB: "presentati in modo trasparente.",
+    lead: "Vendiamo immobili per conto dei nostri clienti, con documenti verificati e informazioni chiare su ogni immobile — nessuna sorpresa alla visita e nessuna commissione per chi acquista.",
+    eyebrow: "Portale immobiliare",
+    browse: "Vedi gli immobili ↓",
+    sell: "Vendi con VALUEFY",
+    statListings: (n: number) => (n === 1 ? "immobile in vendita" : "immobili in vendita"),
+    statCities: (n: number) => (n === 1 ? "località" : "località"),
+    statReports: "con rapporto di valutazione ANEVAR",
+    latest: "Il più recente",
+    reportChip: "Rapporto di valutazione disponibile",
+    view: "Vedi l'annuncio →",
+    emptyCardTitle: "I primi immobili arrivano presto.",
+    emptyCardText: "Ogni annuncio è verificato da valutatori autorizzati ANEVAR prima della pubblicazione.",
+    trust: [
+      ["0% di commissione", "Su tutti gli immobili, per chi acquista."],
+      ["Documenti verificati", "Libro fondiario e atti verificati prima della pubblicazione."],
+      ["Informazioni complete", "Superfici, dotazioni e fotografie reali."],
+      ["Visite rapide", "Prenoti la visita direttamente dall'annuncio."],
+    ],
+    listLabel: "Elenco degli immobili",
+    noneTitle: "Al momento non abbiamo immobili in elenco.",
+    noneText: "Torna presto o scrivici se vuoi vendere un immobile con VALUEFY.",
+    sellEyebrow: "Vuoi vendere?",
+    sellTitle: "Vendiamo il tuo immobile, partendo dal suo valore reale.",
+    sellText: "Definiamo un prezzo di vendita motivato, prepariamo i documenti e la presentazione, poi ci occupiamo delle visite e della trattativa.",
+    sellCta: "Parla con noi →",
+  },
 };
 
 export function listingsMetadata(lang: Lang): Metadata {
@@ -85,7 +116,7 @@ export function listingsMetadata(lang: Lang): Metadata {
   return {
     title: t.metaTitle,
     description: t.metaDescription,
-    alternates: { canonical: localize(lang, "/imobiliare"), languages: { ro: "/imobiliare", en: localize("en", "/imobiliare") } },
+    alternates: { canonical: localize(lang, "/imobiliare"), languages: alternatesOf("/imobiliare") },
   };
 }
 

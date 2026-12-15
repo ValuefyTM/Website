@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AssistantProvider } from "@/components/Assistant";
 import { site, phoneHref } from "@/config/site";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, type Lang } from "@/i18n/lang";
 import { MOBILE } from "@/lib/lead";
 import s from "./Order.module.css";
 
@@ -52,6 +52,23 @@ const T = {
     terms: "Terms and conditions",
     privacy: "Privacy",
   },
+  it: {
+    title: "Ordina una valutazione | VALUEFY",
+    description: "Dicci che cosa vuoi far valutare e ricevi il preventivo VALUEFY. Società autorizzata ANEVAR.",
+    eyebrow: "Richiesta di valutazione",
+    h1: "Ordina una valutazione",
+    lead: "L'assistente VALUEFY ti chiede solo ciò che serve per il preventivo. Bastano pochi minuti e i documenti puoi inviarli anche più tardi.",
+    steps: [
+      ["Dicci che cosa valuti", "Il tipo di immobile, la località, lo scopo e i tempi."],
+      ["Ricevi il preventivo", "Un valutatore verifica la richiesta e ti invia la tariffa e i tempi."],
+      ["Programmiamo il sopralluogo", "Dopo l'accettazione, concordiamo insieme la visita e i documenti."],
+    ],
+    trust: "Società autorizzata ANEVAR",
+    help: "Preferisci parlarne?",
+    home: "Torna a valuefy.ro",
+    terms: "Termini e condizioni",
+    privacy: "Privacy",
+  },
 };
 
 export function orderMetadata(lang: Lang): Metadata {
@@ -59,7 +76,7 @@ export function orderMetadata(lang: Lang): Metadata {
   return {
     title: t.title,
     description: t.description,
-    alternates: { canonical: localize(lang, "/comanda"), languages: { ro: "/comanda", en: localize("en", "/comanda") } },
+    alternates: { canonical: localize(lang, "/comanda"), languages: alternatesOf("/comanda") },
     openGraph: { title: t.title, description: t.description, url: localize(lang, "/comanda"), siteName: site.name, type: "website", images: ["/opengraph-image.png"] },
   };
 }

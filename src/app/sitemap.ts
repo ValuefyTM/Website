@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { getDb } from "@/lib/db";
 import { listPublished } from "@/lib/listings-db";
-import { localize } from "@/i18n/lang";
+import { LANGS, localize, type Lang } from "@/i18n/lang";
 
 // Public pages to index, by their Romanian path. Add each new landing page here;
-// the English URL is derived with `localize`.
+// the English and Italian URLs are derived with `localize`.
 const PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/evaluare-pentru-impozitare", priority: 0.8 },
@@ -23,15 +23,11 @@ export const dynamic = "force-dynamic";
 
 type Entry = MetadataRoute.Sitemap[number];
 
-/** One entry per language, each listing both language versions as alternates. */
+/** One entry per language, each listing every language version as alternates. */
 function both(roPath: string, rest: Omit<Entry, "url" | "alternates">): MetadataRoute.Sitemap {
-  const ro = `${site.url}${roPath}`;
-  const en = `${site.url}${localize("en", roPath)}`;
-  const alternates = { languages: { ro, en } };
-  return [
-    { url: ro, ...rest, alternates },
-    { url: en, ...rest, alternates },
-  ];
+  const urls = Object.fromEntries(LANGS.map((l) => [l, `${site.url}${localize(l, roPath)}`])) as Record<Lang, string>;
+  const alternates = { languages: urls };
+  return LANGS.map((l) => ({ url: urls[l], ...rest, alternates }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -3,7 +3,7 @@ import { CompanyDetails, LegalLayout, legalMetadata, type LegalSection } from "@
 import { setLang } from "@/i18n/server";
 import { localize, type Lang } from "@/i18n/lang";
 
-// Shared by /termeni-si-conditii and /en/terms — see page.tsx in both route trees.
+// Shared by /termeni-si-conditii, /en/terms and /it/termini — see page.tsx in both route trees.
 
 const PATH = "/termeni-si-conditii";
 const SAL = "https://anpc.ro/ce-este-sal/";
@@ -22,7 +22,20 @@ const META = {
     description:
       "Terms of use of the VALUEFY website: valuation requests and quotes, valuation reports, the Real Estate Portal, intellectual property, liability and complaints.",
   },
+  it: {
+    title: "Termini e condizioni | VALUEFY",
+    h1: "Termini e condizioni",
+    description:
+      "Le condizioni di utilizzo del sito VALUEFY: richieste e preventivi di valutazione, rapporti di valutazione, Portale immobiliare, proprietà intellettuale, responsabilità e reclami.",
+  },
 };
+
+const LEAD = {
+  ro: "Acești termeni explică cum poți folosi site-ul valuefy.ro și cum funcționează solicitările, ofertele, rapoartele de evaluare și Portalul Imobiliar.",
+  en: "These terms explain how you can use the valuefy.ro website and how our requests, quotes, valuation reports and the Real Estate Portal work.",
+  it: "Questi termini spiegano come puoi utilizzare il sito valuefy.ro e come funzionano le richieste, i preventivi, i rapporti di valutazione e il Portale immobiliare.",
+};
+const SECTIONS = { ro: sectionsRo, en: sectionsEn, it: sectionsIt };
 
 function sectionsRo(lang: Lang): LegalSection[] {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
@@ -294,6 +307,140 @@ function sectionsEn(lang: Lang): LegalSection[] {
   ];
 }
 
+function sectionsIt(lang: Lang): LegalSection[] {
+  const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
+  return [
+    {
+      id: "despre",
+      title: "Chi siamo e questi termini",
+      body: (
+        <>
+          <p>
+            Il sito valuefy.ro è gestito da {site.legalName}, società di valutazione autorizzata ANEVAR, con uffici a Timișoara e Cluj-Napoca e una rete di valutatori collaboratori autorizzati ANEVAR in tutta la Romania.
+          </p>
+          <CompanyDetails lang={lang} />
+          <p>Utilizzando il sito accetti questi termini. Se non sei d&apos;accordo, ti preghiamo di non utilizzare il sito.</p>
+        </>
+      ),
+    },
+    {
+      id: "utilizare",
+      title: "Utilizzo del sito",
+      body: (
+        <>
+          <p>Puoi utilizzare il sito per informarti sui nostri servizi, per richiedere un preventivo di valutazione e per consultare gli immobili del Portale immobiliare. Ti chiediamo di:</p>
+          <ul>
+            <li>fornirci informazioni corrette e inviare solo documenti che hai il diritto di utilizzare;</li>
+            <li>non inviare dati di altre persone senza averne il diritto;</li>
+            <li>non utilizzare il sito o l&apos;assistente per inviare spam, per tentare di aggirare le misure di sicurezza o per raccogliere contenuti in modo automatico.</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      id: "informatii",
+      title: "Le informazioni presenti sul sito",
+      body: (
+        <p>
+          I testi del sito, comprese le risposte dell&apos;assistente, hanno carattere generale e informativo. <strong>Non costituiscono una valutazione né un parere sul valore di un immobile.</strong> Un valore può essere espresso solo in un rapporto di valutazione redatto dopo il sopralluogo e l&apos;analisi dei documenti. Le informazioni sulla normativa (ad esempio in materia fiscale) sono indicative; per la tua situazione specifica ti consigliamo di consultare anche un professionista (commercialista, avvocato, notaio).
+        </p>
+      ),
+    },
+    {
+      id: "oferte",
+      title: "Richieste, preventivi e contratto",
+      body: (
+        <ul>
+          <li>La richiesta inviata tramite il sito non ti impegna in alcun modo e non comporta la conclusione di un contratto.</li>
+          <li>Dopo la richiesta ti inviamo un preventivo, in cui indichiamo il costo, i tempi e i documenti necessari.</li>
+          <li>Il preventivo diventa vincolante per entrambe le parti solo dopo la firma del contratto di valutazione.</li>
+          <li>Salvo diversa previsione del contratto, il termine decorre dalla data in cui disponiamo di tutti i documenti e abbiamo potuto effettuare il sopralluogo.</li>
+        </ul>
+      ),
+    },
+    {
+      id: "rapoarte",
+      title: "I rapporti di valutazione",
+      body: (
+        <>
+          <p>
+            I rapporti sono redatti da valutatori autorizzati ANEVAR, in conformità agli Standard di valutazione dei beni (SEV) in vigore in Romania. Ogni rapporto ha una <strong>finalità dichiarata</strong> (ad esempio la garanzia di un finanziamento, la tassazione, l&apos;informativa finanziaria) e uno o più <strong>destinatari</strong>.
+          </p>
+          <p>
+            Il rapporto può essere utilizzato solo per la finalità e dai destinatari in esso indicati. L&apos;utilizzo per altre finalità o da parte di altri soggetti avviene a rischio di chi lo utilizza e VALUEFY non ne risponde. Il valore indicato nel rapporto è valido alla data della valutazione e alle condizioni descritte nel rapporto.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "portal-imobiliar",
+      title: "Portale immobiliare",
+      body: (
+        <ul>
+          <li>Presentiamo immobili in vendita per conto dei nostri clienti. Le informazioni degli annunci sono fornite dai proprietari e verificate da VALUEFY, ma hanno carattere descrittivo e <strong>non costituiscono un&apos;offerta contrattuale</strong>.</li>
+          <li>I prezzi e la disponibilità degli immobili possono cambiare senza preavviso. Le condizioni definitive sono stabilite direttamente tra le parti, alla conclusione della compravendita.</li>
+          <li><strong>&laquo;Commissione 0%&raquo;</strong> significa che, in qualità di acquirente, non paghi alcuna provvigione di intermediazione a VALUEFY. Gli altri costi della compravendita (ad esempio spese notarili, di registrazione catastale o imposte) non sono inclusi.</li>
+          <li>I rapporti di valutazione degli immobili pubblicati vengono inviati solo dopo la verifica della richiesta. Il rapporto ricevuto è riservato: puoi utilizzarlo solo per analizzare quell&apos;immobile e non puoi trasmetterlo a terzi.</li>
+        </ul>
+      ),
+    },
+    {
+      id: "proprietate-intelectuala",
+      title: "Proprietà intellettuale",
+      body: (
+        <p>
+          Il contenuto del sito (testi, logo e nome VALUEFY, grafica, fotografie proprie, struttura delle pagine) appartiene a VALUEFY o è utilizzato su licenza. Non puoi copiarlo, modificarlo o utilizzarlo a fini commerciali senza il nostro consenso scritto. Puoi condividere i link alle pagine, compresi quelli agli annunci del Portale immobiliare.
+        </p>
+      ),
+    },
+    {
+      id: "raspundere",
+      title: "Limitazione di responsabilità",
+      body: (
+        <>
+          <p>
+            Ci impegniamo affinché il sito funzioni correttamente e le informazioni siano aggiornate, ma non possiamo garantire che il sito sia disponibile senza interruzioni o privo di errori. Nei limiti consentiti dalla legge, VALUEFY non risponde delle perdite derivanti dall&apos;utilizzo delle informazioni generali presenti sul sito o dall&apos;impossibilità di accedervi.
+          </p>
+          <p>
+            La responsabilità per i servizi di valutazione è quella stabilita dal contratto di valutazione e dalla legge. Nulla in questi termini limita i diritti che la legge ti riconosce in quanto consumatore.
+          </p>
+          <p>Non rispondiamo del contenuto dei siti esterni a cui rimandano i link presenti sul sito.</p>
+        </>
+      ),
+    },
+    {
+      id: "reclamatii",
+      title: "Reclami e risoluzione delle controversie",
+      body: (
+        <>
+          <p>Se non sei soddisfatto dei nostri servizi, scrivici a {mail}. Esaminiamo ogni reclamo e ti rispondiamo nel più breve tempo possibile.</p>
+          <p>
+            Se sei un consumatore, puoi rivolgerti anche all&apos;autorità rumena per la tutela dei consumatori, l&apos;Autoritatea Națională pentru Protecția Consumatorilor (ANPC) — anche tramite la procedura di risoluzione alternativa delle controversie (<a href={SAL} rel="noopener">SAL</a>) — oppure utilizzare la piattaforma europea di risoluzione online delle controversie (<a href={SOL} rel="noopener">SOL</a>).
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "lege",
+      title: "Legge applicabile e foro competente",
+      body: (
+        <p>
+          Questi termini sono regolati dalla legge rumena. Le controversie che non possono essere risolte in via amichevole sono decise dai tribunali competenti per la sede di VALUEFY. Se sei un consumatore, puoi rivolgerti anche ai tribunali previsti dalla legge per i consumatori, compresi quelli del tuo luogo di residenza.
+        </p>
+      ),
+    },
+    {
+      id: "contact",
+      title: "Modifiche e contatti",
+      body: (
+        <p>
+          Possiamo aggiornare questi termini; la versione corrente è sempre su questa pagina. Per qualsiasi domanda puoi scriverci a {mail} o chiamarci al <a href={phoneHref(site.phone)}>{site.phone}</a>. I dettagli sui dati personali sono nell&apos;<a href={localize(lang, "/politica-de-confidentialitate")}>Informativa sulla privacy</a>.
+        </p>
+      ),
+    },
+  ];
+}
+
 export function termsMetadata(lang: Lang) {
   const m = META[lang];
   return legalMetadata(lang, PATH, m.title, m.description);
@@ -301,17 +448,14 @@ export function termsMetadata(lang: Lang) {
 
 export function TermsView({ lang }: { lang: Lang }) {
   setLang(lang);
-  const lead =
-    lang === "en"
-      ? "These terms explain how you can use the valuefy.ro website and how our requests, quotes, valuation reports and the Real Estate Portal work."
-      : "Acești termeni explică cum poți folosi site-ul valuefy.ro și cum funcționează solicitările, ofertele, rapoartele de evaluare și Portalul Imobiliar.";
+  const lead = LEAD[lang];
   return (
     <LegalLayout
       lang={lang}
       roPath={PATH}
       title={META[lang].h1}
       lead={lead}
-      sections={lang === "en" ? sectionsEn(lang) : sectionsRo(lang)}
+      sections={SECTIONS[lang](lang)}
     />
   );
 }

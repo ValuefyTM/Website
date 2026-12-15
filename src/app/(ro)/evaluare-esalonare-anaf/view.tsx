@@ -8,13 +8,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { setLang } from "@/i18n/server";
-import { localize, type Lang } from "@/i18n/lang";
+import { alternatesOf, localize, ogLocale, type Lang } from "@/i18n/lang";
 import s from "@/components/Landing.module.css";
 
-// Shared by /evaluare-esalonare-anaf and /en/anaf-instalment-valuation — see page.tsx in both route trees.
+// Shared by /evaluare-esalonare-anaf, /en/anaf-instalment-valuation and /it/valutazione-rateizzazione-anaf — see page.tsx in the three route trees.
 
 const PATH = "/evaluare-esalonare-anaf";
-// Stored purpose value passed to the assistant — stays Romanian in both languages.
+// Stored purpose value passed to the assistant — stays Romanian in every language.
 const PURPOSE = "Garanție eșalonare ANAF";
 
 const T = {
@@ -208,6 +208,101 @@ const T = {
     ctaTitle: "Received your agreement in principle from ANAF?",
     ctaText: "Tell us which assets you are offering as collateral and your deadline. We'll quickly send you a quote with the cost, timeframe and documents needed.",
   },
+  it: {
+    title: "Valutazione delle garanzie per la rateizzazione ANAF | VALUEFY",
+    description:
+      "Rapporto di valutazione ANEVAR per i beni offerti in garanzia nella rateizzazione dei debiti fiscali presso l'ANAF, l'agenzia delle entrate rumena: immobili, terreni, macchinari, attrezzature e veicoli. In tutta la Romania, entro il termine richiesto dall'ANAF.",
+    who: [
+      ["Edifici e appartamenti", "Sedi, uffici, capannoni, magazzini, spazi commerciali o abitazioni."],
+      ["Terreni", "Edificabili o agricoli, liberi o con costruzioni."],
+      ["Macchinari e attrezzature", "Linee di produzione, macchine edili o agricole, attrezzature industriali."],
+      ["Veicoli", "Autovetture, furgoni, camion, rimorchi o un'intera flotta."],
+    ],
+    docs: [
+      "L'accordo di principio emesso dall'ANAF, se l'hai ricevuto (ci indica il termine)",
+      "Per gli immobili: estratto recente del libro fondiario e titolo di proprietà",
+      "Per gli immobili: documentazione catastale e planimetria",
+      "Per macchinari e attrezzature: fatture, schede tecniche, registro dei cespiti",
+      "Per i veicoli: certificato di immatricolazione e carta d'identità del veicolo",
+      "La persona di contatto che ci accompagna al sopralluogo",
+    ],
+    steps: [
+      ["Invii la richiesta", "Ci dici quali beni offri in garanzia, dove si trovano e quale termine hai ricevuto dall'ANAF."],
+      ["Ricevi il preventivo", "Ti comunichiamo il costo, i tempi di consegna e l'elenco esatto dei documenti."],
+      ["Sopralluogo dei beni", "Il valutatore visita gli immobili o ispeziona i macchinari e i veicoli."],
+      ["Rapporto di valutazione", "Ricevi il rapporto firmato da un valutatore autorizzato ANEVAR, pronto da depositare all'ANAF."],
+    ],
+    faq: [
+      [
+        "Quando serve un rapporto di valutazione per la rateizzazione?",
+        "Quando chiedi la rateizzazione classica e offri in garanzia dei beni: immobili (con ipoteca) o beni mobili (con pegno). Se la garanzia è una fideiussione bancaria, una polizza assicurativa o un deposito di denaro, il rapporto non è necessario. La rateizzazione semplificata non richiede garanzie.",
+      ],
+      [
+        "Chi può redigere il rapporto?",
+        "Un valutatore indipendente, autorizzato ANEVAR, con la specializzazione adatta al tipo di bene: proprietà immobiliari o beni mobili. VALUEFY è una società autorizzata ANEVAR e valuta entrambe le categorie.",
+      ],
+      [
+        "Quale valore considera l'ANAF per i beni in garanzia?",
+        "Per i beni mobili, il valore del rapporto di valutazione. Per gli immobili, il valore del rapporto, ma al massimo il valore indicativo delle perizie utilizzate dalla camera dei notai. Le garanzie devono coprire le somme rateizzate, gli interessi per il periodo di rateizzazione e una percentuale aggiuntiva che dipende dalla durata della rateizzazione.",
+      ],
+      [
+        "Che cosa succede se le garanzie non coprono tutta la somma?",
+        "Il Codice di procedura fiscale rumeno prevede che, se il valore delle garanzie è inferiore al 50% dei debiti rateizzati, la rateizzazione può essere concessa per un massimo di 6 mesi. Se supera il 50% ma non copre il livello richiesto, può essere concessa fino a 5 anni, a condizioni aggiuntive. Verifica il tuo caso con l'ufficio fiscale o con il tuo consulente fiscale.",
+      ],
+      [
+        "In quanto tempo ricevo il rapporto?",
+        "Dipende dal numero e dal tipo di beni e dalla posizione. Teniamo conto del termine di 30 giorni per costituire le garanzie e ti diciamo già nel preventivo quando riceverai il rapporto.",
+      ],
+      [
+        "Valutate anche beni in altre città?",
+        "Sì, in tutta la Romania: abbiamo uffici a Timișoara e Cluj-Napoca e lavoriamo con una rete di valutatori partner autorizzati ANEVAR.",
+      ],
+    ],
+    serviceName: "Valutazione delle garanzie per la rateizzazione ANAF",
+    serviceType: "Valutazione dei beni offerti in garanzia per la rateizzazione dei debiti fiscali",
+    breadcrumbName: "Valutazione per la rateizzazione ANAF",
+    home: "Home",
+    services: "Servizi",
+    crumb: "Rateizzazione ANAF",
+    h1: "Valutazione delle garanzie",
+    h1Span: "per la rateizzazione ANAF.",
+    lead: "Il rapporto di valutazione per gli immobili, i terreni, i macchinari o i veicoli che offri in garanzia per pagare i debiti fiscali a rate, fino a 5 anni. Redatto da un valutatore autorizzato ANEVAR, entro il termine richiesto dall'ANAF.",
+    requestQuote: "Richiedi un preventivo →",
+    docsLink: "Quali documenti servono",
+    badgeStrong: "Società autorizzata ANEVAR",
+    badgeText: "Rapporti conformi agli Standard di Valutazione",
+    heroAlt: "Edificio per uffici",
+    getTitle: "Cosa ricevi",
+    get: [
+      "Rapporto di valutazione conforme agli Standard di Valutazione ANEVAR",
+      "Il valore di mercato di ogni bene offerto in garanzia",
+      "Immobili e beni mobili, nello stesso rapporto o separati",
+      "Consegna rapida, per rispettare il termine dell'ANAF",
+    ],
+    whyEyebrow: "Come funziona",
+    whyTitle: "Per la rateizzazione classica, l'ANAF chiede garanzie valutate.",
+    whyP1: (
+      <>
+        La rateizzazione classica ti permette di pagare i debiti fiscali a rate, per un periodo <strong>fino a 5 anni</strong>. In cambio l&apos;ANAF, l&apos;agenzia delle entrate rumena, chiede garanzie: fideiussione bancaria, polizza assicurativa, ipoteca su immobili o pegno su beni mobili. Quando offri in garanzia dei beni, devi depositare anche un <strong>rapporto di valutazione redatto da un valutatore autorizzato ANEVAR</strong>.
+      </>
+    ),
+    whyP2:
+      "Dopo aver ricevuto l'accordo di principio hai 30 giorni per costituire le garanzie; su richiesta motivata, il termine può essere prorogato di altri 30 giorni. Per gli immobili l'ANAF considera il valore del rapporto, ma al massimo il valore indicativo della griglia dei notai. Per questo conta un rapporto corretto, fatto in tempo.",
+    whyNote:
+      "Dal 2026 la rateizzazione semplificata (senza garanzie, per un massimo di 12 mesi) è limitata a debiti fino a 400.000 lei per le aziende attive da almeno 12 mesi e a 100.000 lei per i privati. Oltre queste somme si applica la rateizzazione classica, con garanzie. Le regole cambiano spesso, quindi verifica il tuo caso con il commercialista o con il consulente fiscale.",
+    whoEyebrow: "Cosa puoi offrire in garanzia",
+    whoTitle: "Valutiamo tutti i tipi di beni accettati dall'ANAF.",
+    docsEyebrow: "Documenti",
+    docsTitle: "Quali documenti servono.",
+    docsSmall: "L'elenco esatto dipende dai beni. Lo ricevi con il preventivo e puoi inviare i documenti online.",
+    stepsEyebrow: "Come si svolge",
+    stepsTitle: "Dalla richiesta al rapporto.",
+    startRequest: "Inizia la richiesta →",
+    faqEyebrow: "Domande frequenti",
+    faqTitle: "Sulla valutazione per la rateizzazione.",
+    ctaTitle: "Hai ricevuto l'accordo di principio dall'ANAF?",
+    ctaText: "Dicci quali beni offri in garanzia e quale termine hai. Ti inviamo subito il preventivo, con costo, tempi e documenti necessari.",
+  },
 };
 
 export function anafMetadata(lang: Lang): Metadata {
@@ -216,13 +311,13 @@ export function anafMetadata(lang: Lang): Metadata {
   return {
     title: t.title,
     description: t.description,
-    alternates: { canonical: url, languages: { ro: PATH, en: localize("en", PATH) } },
+    alternates: { canonical: url, languages: alternatesOf(PATH) },
     openGraph: {
       title: t.title,
       description: t.description,
       url,
       siteName: "VALUEFY",
-      locale: lang === "en" ? "en_GB" : "ro_RO",
+      locale: ogLocale(lang),
       type: "website",
       images: ["/opengraph-image.png"],
     },
@@ -242,7 +337,7 @@ function jsonLd(lang: Lang) {
         description: t.description,
         url,
         inLanguage: lang,
-        areaServed: ["Timișoara", "Cluj-Napoca", "România"],
+        areaServed: ["Timișoara", "Cluj-Napoca", lang === "ro" ? "România" : "Romania"],
         provider: { "@type": "ProfessionalService", name: site.name, url: site.url, telephone: site.phone, email: site.email },
       },
       {
